@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import siteConfig from '../../content/en/siteConfig.json';
+import home from '../../content/en/home.json';
+
+const lang = 'en';
+const currentUrl = Astro.url.pathname;
+const alternateUrl = currentUrl.replace('/en/', '/es/');
+---
+
+<BaseLayout
+  lang={lang}
+  title={home.title}
+  metaTitle={home.metaTitle}
+  metaDescription={home.metaDescription}
+  canonicalUrl={siteConfig.baseUrl + currentUrl}
+  alternateUrl={siteConfig.baseUrl + alternateUrl}
+  ogImage={siteConfig.ogImage}
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-container container">
+      <div class="hero-content">
+        <span class="hero-label">{home.heroLabel}</span>
+        <h1 id="hero-heading" class="hero-heading">
+          I connect technology, people and strategy to
+          <span>transform businesses.</span>
+        </h1>
+        <p class="hero-subheading">{home.heroSubheading}</p>
+        <div class="hero-ctas">
+          <a
+            href={home.heroCtaUrl}
+            class="btn btn-primary"
+            aria-label={home.heroCtaLabel}
+          >
+            {home.heroCtaLabel}
+          </a>
+          <a
+            href={home.heroCtaSecondaryUrl}
+            class="btn btn-secondary"
+            aria-label={home.heroCtaSecondaryLabel}
+          >
+            {home.heroCtaSecondaryLabel}
+          </a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img
+          src={home.profileImage}
+          alt="Profile photo of Raúl Oidor"
+          width="600"
+          height="600"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience indicators -->
+  <section class="experience-indicators" aria-labelledby="indicators-title">
+    <div class="indicators-grid container">
+      <div class="indicator" aria-label="+10 years of experience">
+        <div class="indicator-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 4-3 7-4 9-1-2-4-5-4-9M8 13c0 4 3 7 4 9 1-2 4-5 4-9M20 6h-8v8h8z"/>
+          </svg>
+        </div>
+        <div class="indicator-content">
+          <span class="indicator-value">+10</span>
+          <span class="indicator-label">years of experience</span>
+        </div>
+      </div>
+      <div class="indicator" aria-label="Up to 15 people in teams">
+        <div class="indicator-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M16 3.13a4 4 0 0 1 0 7.75M4 12a4 4 0 0 1 4-4h1a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z"/>
+          </svg>
+        </div>
+        <div class="indicator-content">
+          <span class="indicator-value">Up to 15</span>
+          <span class="indicator-label">people in teams</span>
+        </div>
+      </div>
+      <div class="indicator" aria-label="COP 500M – 2.500M in projects">
+        <div class="indicator-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div class="indicator-content">
+          <span class="indicator-value">COP 500M – 2.500M</span>
+          <span class="indicator-label">in projects</span>
+        </div>
+      </div>
+      <div class="indicator" aria-label="Digital transformation">
+        <div class="indicator-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+        </div>
+        <div class="indicator-content">
+          <span class="indicator-value">Digital</span>
+          <span class="indicator-label">transformation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- My trajectory -->
+  <section class="trayectoria" aria-labelledby="trayectoria-title">
+    <div class="trayectoria-content container">
+      <div class="trayectoria-text">
+        <span class="section-label">My trajectory</span>
+        <h2 id="trayectoria-title" class="section-title">Experience that generates results</h2>
+        <p>
+          I have led strategic initiatives in technology, automation and project management in sectors such as retail, distribution, logistics and business services.
+        </p>
+        <a href="/en/about-me" class="btn btn-ghost">Learn more about my experience →</a>
+      </div>
+      <div class="trayectoria-image">
+        <img
+          src={home.profileImage}
+          alt="Raúl Oidor — professional trajectory"
+          width="400"
+          height="300"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured projects -->
+  <section class="proyectos" aria-labelledby="proyectos-title">
+    <div class="container">
+      <span class="section-label">Featured projects</span>
+      <h2 id="proyectos-title" class="section-title text-center">Cases and projects</h2>
+      <div class="proyectos-grid">
+        <article class="proyecto-card" aria-label="Case CAFAM">
+          <div class="proyecto-image">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3ECAFAM image pending%3C/text%3E%3C/svg%3E"
+              alt="CAFAM project image — pending validation"
+              width="400"
+              height="200"
+              loading="lazy"
+            />
+          </div>
+          <div class="proyecto-content">
+            <h3 class="proyecto-title">CAFAM</h3>
+            <p class="proyecto-description">Digital transformation and automation</p>
+            <a href="/en/cases-projects#cafam" class="proyecto-link">View case →</a>
+          </div>
+        </article>
+        <article class="proyecto-card" aria-label="Case Omega Suite CRM">
+          <div class="proyecto-image">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3EOmega Suite image pending%3C/text%3E%3C/svg%3E"
+              alt="Omega Suite CRM project image — pending validation"
+              width="400"
+              height="200"
+              loading="lazy"
+            />
+          </div>
+          <div class="proyecto-content">
+            <h3 class="proyecto-title">Omega Suite CRM</h3>
+            <p class="proyecto-description">Process optimization and productivity</p>
+            <a href="/en/cases-projects#omega" class="proyecto-link">View case →</a>
+          </div>
+        </article>
+        <article class="proyecto-card" aria-label="Case HERPO ERP">
+          <div class="proyecto-image">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3EHERPO image pending%3C/text%3E%3C/svg%3E"
+              alt="HERPO ERP project image — pending validation"
+              width="400"
+              height="200"
+              loading="lazy"
+            />
+          </div>
+          <div class="proyecto-content">
+            <h3 class="proyecto-title">HERPO ERP</h3>
+            <p class="proyecto-description">Integration and operational efficiency</p>
+            <a href="/en/cases-projects#herpo" class="proyecto-link">View case →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="servicios" aria-labelledby="servicios-title">
+    <div class="servicios-content container">
+      <span class="section-label">Our services</span>
+      <h2 id="servicios-title" class="section-title text-center">Strategic solutions for sustainable growth</h2>
+      <div class="servicios-text">
+        <p>
+          I accompany organizations on their path toward innovation and digital transformation.
+        </p>
+      </div>
+      <div class="servicios-grid">
+        <article class="servicio-card" aria-label="Strategic consulting">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">Strategic consulting</h3>
+          <p class="servicio-description">Diagnosis and transformation of processes and platforms.</p>
+        </article>
+        <article class="servicio-card" aria-label="Project direction">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 20v-6h4v6h5v-8h3L12 3z"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">Project direction</h3>
+          <p class="servicio-description">Direction, recovery and governance of technology projects.</p>
+        </article>
+        <article class="servicio-card" aria-label="Digital transformation">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">Digital transformation</h3>
+          <p class="servicio-description">ERP, CRM and e-commerce platform transformation.</p>
+        </article>
+        <article class="servicio-card" aria-label="Process automation">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.47M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">Process automation</h3>
+          <p class="servicio-description">Process automation and productivity.</p>
+        </article>
+        <article class="servicio-card" aria-label="Leadership and team management">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 10a2 2 0 1 1-4 0v2a2 2 0 0 0 4 0z"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">Leadership and team management</h3>
+          <p class="servicio-description">Structuring and leadership of technology areas and teams.</p>
+        </article>
+        <article class="servicio-card" aria-label="AI and innovation">
+          <div class="servicio-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <h3 class="servicio-title">AI and innovation</h3>
+          <p class="servicio-description">Evaluation and strategic adoption of digital and AI solutions.</p>
+        </article>
+      </div>
+      <a href="/en/services" class="btn btn-secondary">View all services →</a>
+    </div>
+  </section>
+
+  <!-- Contact banner -->
+  <section class="banner-contacto" aria-labelledby="contacto-title">
+    <div class="container">
+      <div class="banner-content">
+        <h2 id="contacto-title" class="section-title">Let's talk?</h2>
+        <p>I am available to boost your ideas and projects.</p>
+        <div class="banner-ctas">
+          <a href="/en/about-me" class="btn btn-primary">Executive profile →</a>
+          <a href="/en/contact" class="btn btn-secondary">Consulting →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

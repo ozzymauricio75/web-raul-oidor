@@ -22,6 +22,9 @@ Thumbs.db
 *.swp
 *.swo
 
+# MCP configuration (local only, no se versiona)
+.mcp.json
+
 # Logs
 *.log
 npm-debug.log*

@@ -1,0 +1,16 @@
+{
+  "lang": "es",
+  "slug": "inicio",
+  "title": "Raúl Oidor | Liderazgo Tecnológico y Consultoría",
+  "heroLabel": "LIDERAZGO TECNOLÓGICO",
+  "heroHeading": "Conecto tecnología, personas y estrategia para transformar negocios.",
+  "heroSubheading": "Más de 10 años liderando proyectos de transformación digital, automatización y productividad en empresas de Latinoamérica.",
+  "heroCtaLabel": "Perfil ejecutivo →",
+  "heroCtaUrl": "/es/sobre-mi",
+  "heroCtaSecondaryLabel": "Consultoría →",
+  "heroCtaSecondaryUrl": "/es/contacto",
+  "profileImage": "/public/images/foto-perfil.png",
+  "featuredServices": ["liderazgo-tecnologico", "transformacion-digital", "automatizacion-procesos"],
+  "metaTitle": "Raúl Oidor | Liderazgo Tecnológico y Consultoría",
+  "metaDescription": "Líder de tecnología con más de 10 años de experiencia en transformación digital, automatización y productividad en Latinoamérica."
+}
