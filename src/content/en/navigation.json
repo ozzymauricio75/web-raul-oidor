@@ -1,0 +1,11 @@
+{
+  "lang": "en",
+  "items": [
+    { "label": "Home", "url": "/en/", "order": 1 },
+    { "label": "Cases", "url": "/en/cases-projects", "order": 2 },
+    { "label": "Services", "url": "/en/services", "order": 3 },
+    { "label": "About me", "url": "/en/about-me", "order": 4 },
+    { "label": "Contact", "url": "/en/contact", "order": 5 },
+    { "label": "AutoWorkIA", "url": "https://autoworkia.com", "order": 6 }
+  ]
+}

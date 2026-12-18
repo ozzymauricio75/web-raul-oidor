@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "slug": "home",
+  "title": "Raúl Oidor | Technology Leadership and Consulting",
+  "heroLabel": "TECHNOLOGY LEADERSHIP",
+  "heroHeading": "I connect technology, people and strategy to transform businesses.",
+  "heroSubheading": "More than 10 years leading digital transformation, automation and productivity projects in Latin American companies.",
+  "heroCtaLabel": "Executive profile →",
+  "heroCtaUrl": "/en/about-me",
+  "heroCtaSecondaryLabel": "Consulting →",
+  "heroCtaSecondaryUrl": "/en/contact",
+  "profileImage": "/public/images/foto-perfil.png",
+  "featuredServices": ["technology-leadership", "digital-transformation", "process-automation"],
+  "metaTitle": "Raúl Oidor | Technology Leadership and Consulting",
+  "metaDescription": "Technology leader with more than 10 years of experience in digital transformation, automation and productivity in Latin America."
+}
