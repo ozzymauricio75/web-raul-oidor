@@ -1,279 +1,226 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import siteConfig from '../../content/es/siteConfig.json';
-import home from '../../content/es/home.json';
-import navigation from '../../content/es/navigation.json';
-import footerLegal from '../../content/es/footerLegal.json';
+// Página de inicio — Español
+// Diseño visual fidelidad: implementación de Claude (fuente de verdad)
+// SEO: lang, hreflang, canonical, Schema.org gestionados aquí
 
 const lang = 'es';
-const currentUrl = Astro.url.pathname;
-const alternateUrl = currentUrl.replace('/es/', '/en/');
+const currentUrl = Astro.url.pathname; // /es/
+const alternateUrl = currentUrl.replace('/es', '/en'); // /en (sin trailing slash)
+const canonicalUrl = `https://raul-oidor.com${currentUrl}`;
+const alternateHref = `https://raul-oidor.com${alternateUrl}`;
+const xDefaultHref = canonicalUrl; // x-default apunta a español
+
+const schemaPerson = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Raúl Oidor',
+  url: canonicalUrl,
+  image: '/assets/hero.jpg',
+  jobTitle: 'Líder de Tecnología y Consultor',
+  knowsAbout: ['Liderazgo tecnológico', 'Transformación digital', 'Automatización de procesos', 'Productividad'],
+};
+
+const schemaWebPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Raúl Oidor | Tecnología que transforma negocios',
+  url: canonicalUrl,
+  inLanguage: 'es',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Raúl Oidor — Liderazgo Tecnológico y Consultoría',
+    url: 'https://raul-oidor.com',
+  },
+};
+
+const schemaBreadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: 'https://raul-oidor.com/es/',
+    },
+  ],
+};
 ---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raúl Oidor | Tecnología que transforma negocios</title>
+<meta name="description" content="Conecto tecnología, personas y estrategia para transformar negocios.">
+<link rel="stylesheet" href="/styles/claude-home.css" is:inline />
 
-<BaseLayout
-  lang={lang}
-  title={home.title}
-  metaTitle={home.metaTitle}
-  metaDescription={home.metaDescription}
-  canonicalUrl={siteConfig.baseUrl + currentUrl}
-  alternateUrl={siteConfig.baseUrl + alternateUrl}
-  ogImage={siteConfig.ogImage}
->
-  <!-- Hero -->
-  <section class="hero" aria-labelledby="hero-heading">
-    <div class="hero-container container">
-      <div class="hero-content">
-        <span class="hero-label">{home.heroLabel}</span>
-        <h1 id="hero-heading" class="hero-heading">
-          Conecto tecnología, personas y estrategia para
-          <span>transformar negocios.</span>
-        </h1>
-        <p class="hero-subheading">{home.heroSubheading}</p>
-        <div class="hero-ctas">
-          <a
-            href={home.heroCtaUrl}
-            class="btn btn-primary"
-            aria-label={home.heroCtaLabel}
-          >
-            {home.heroCtaLabel}
-          </a>
-          <a
-            href={home.heroCtaSecondaryUrl}
-            class="btn btn-secondary"
-            aria-label={home.heroCtaSecondaryLabel}
-          >
-            {home.heroCtaSecondaryLabel}
-          </a>
-        </div>
-      </div>
-      <div class="hero-image">
-        <img
-          src={home.profileImage}
-          alt="Foto de perfil de Raúl Oidor"
-          width="600"
-          height="600"
-          loading="eager"
-        />
-      </div>
-    </div>
-  </section>
+<link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="es" href={canonicalUrl} />
+<link rel="alternate" hreflang="en" href={alternateHref} />
+<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
 
-  <!-- Indicadores de experiencia -->
-  <section class="experience-indicators" aria-labelledby="indicators-title">
-    <div class="indicators-grid container">
-      <div class="indicator" aria-label="+10 años de experiencia">
-        <div class="indicator-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20 10c0 4-3 7-4 9-1-2-4-5-4-9M8 13c0 4 3 7 4 9 1-2 4-5 4-9M20 6h-8v8h8z"/>
-          </svg>
-        </div>
-        <div class="indicator-content">
-          <span class="indicator-value">+10</span>
-          <span class="indicator-label">años de experiencia</span>
-        </div>
-      </div>
-      <div class="indicator" aria-label="Hasta 15 personas en equipos">
-        <div class="indicator-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M16 3.13a4 4 0 0 1 0 7.75M4 12a4 4 0 0 1 4-4h1a2 2 0 0 1 2 2v3a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a2 2 0 0 1 2-2z"/>
-          </svg>
-        </div>
-        <div class="indicator-content">
-          <span class="indicator-value">Hasta 15</span>
-          <span class="indicator-label">personas en equipos</span>
-        </div>
-      </div>
-      <div class="indicator" aria-label="COP 500M – 2.500M en proyectos">
-        <div class="indicator-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-            <line x1="8" y1="21" x2="16" y2="21"/>
-            <line x1="12" y1="17" x2="12" y2="21"/>
-          </svg>
-        </div>
-        <div class="indicator-content">
-          <span class="indicator-value">COP 500M – 2.500M</span>
-          <span class="indicator-label">en proyectos</span>
-        </div>
-      </div>
-      <div class="indicator" aria-label="Transformación digital">
-        <div class="indicator-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-          </svg>
-        </div>
-        <div class="indicator-content">
-          <span class="indicator-value">Transformación</span>
-          <span class="indicator-label">digital</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Mi trayectoria -->
-  <section class="trayectoria" aria-labelledby="trayectoria-title">
-    <div class="trayectoria-content container">
-      <div class="trayectoria-text">
-        <span class="section-label">Mi trayectoria</span>
-        <h2 id="trayectoria-title" class="section-title">Experiencia que genera resultados</h2>
-        <p>
-          He liderado iniciativas estratégicas en tecnología, automatización y gestión de proyectos en sectores como retail, distribución, logística y servicios empresariales.
-        </p>
-        <a href="/es/sobre-mi" class="btn btn-ghost">Conoce más sobre mi experiencia →</a>
-      </div>
-      <div class="trayectoria-image">
-        <img
-          src={home.profileImage}
-          alt="Raúl Oidor — trayectoria profesional"
-          width="400"
-          height="300"
-          loading="lazy"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Proyectos destacados -->
-  <section class="proyectos" aria-labelledby="proyectos-title">
-    <div class="container">
-      <span class="section-label">Proyectos destacados</span>
-      <h2 id="proyectos-title" class="section-title text-center">Casos y proyectos</h2>
-      <div class="proyectos-grid">
-        <article class="proyecto-card" aria-label="Caso CAFAM">
-          <div class="proyecto-image">
-            <img
-              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3EImagen CAFAM pendiente%3C/text%3E%3C/svg%3E"
-              alt="Imagen del proyecto CAFAM — pendiente de validación"
-              width="400"
-              height="200"
-              loading="lazy"
-            />
-          </div>
-          <div class="proyecto-content">
-            <h3 class="proyecto-title">CAFAM</h3>
-            <p class="proyecto-description">Transformación digital y automatización</p>
-            <a href="/es/casos-proyectos#cafam" class="proyecto-link">Ver caso →</a>
-          </div>
-        </article>
-        <article class="proyecto-card" aria-label="Caso Omega Suite CRM">
-          <div class="proyecto-image">
-            <img
-              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3EImagen Omega Suite pendiente%3C/text%3E%3C/svg%3E"
-              alt="Imagen del proyecto Omega Suite CRM — pendiente de validación"
-              width="400"
-              height="200"
-              loading="lazy"
-            />
-          </div>
-          <div class="proyecto-content">
-            <h3 class="proyecto-title">Omega Suite CRM</h3>
-            <p class="proyecto-description">Optimización de procesos y productividad</p>
-            <a href="/es/casos-proyectos#omega" class="proyecto-link">Ver caso →</a>
-          </div>
-        </article>
-        <article class="proyecto-card" aria-label="Caso HERPO ERP">
-          <div class="proyecto-image">
-            <img
-              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200' viewBox='0 0 400 200'%3E%3Crect width='100%25' height='100%25' fill='%23e8e6df'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%235a6570' font-family='DM Sans' font-size='16'%3EImagen HERPO pendiente%3C/text%3E%3C/svg%3E"
-              alt="Imagen del proyecto HERPO ERP — pendiente de validación"
-              width="400"
-              height="200"
-              loading="lazy"
-            />
-          </div>
-          <div class="proyecto-content">
-            <h3 class="proyecto-title">HERPO ERP</h3>
-            <p class="proyecto-description">Integración y eficiencia operativa</p>
-            <a href="/es/casos-proyectos#herpo" class="proyecto-link">Ver caso →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Servicios -->
-  <section class="servicios" aria-labelledby="servicios-title">
-    <div class="servicios-content container">
-      <span class="section-label">Nuestros servicios</span>
-      <h2 id="servicios-title" class="section-title text-center">Soluciones estratégicas para el crecimiento sostenible</h2>
-      <div class="servicios-text">
-        <p>
-          Acompaño a las organizaciones en su camino hacia la innovación y la transformación digital.
-        </p>
-      </div>
-      <div class="servicios-grid">
-        <article class="servicio-card" aria-label="Consultoría estratégica">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">Consultoría estratégica</h3>
-          <p class="servicio-description">Diagnóstico y transformación de procesos y plataformas.</p>
-        </article>
-        <article class="servicio-card" aria-label="Dirección de proyectos">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M10 20v-6h4v6h5v-8h3L12 3z"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">Dirección de proyectos</h3>
-          <p class="servicio-description">Dirección, recuperación y gobierno de proyectos tecnológicos.</p>
-        </article>
-        <article class="servicio-card" aria-label="Transformación digital">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">Transformación digital</h3>
-          <p class="servicio-description">Transformación de ERP, CRM y plataformas de comercio electrónico.</p>
-        </article>
-        <article class="servicio-card" aria-label="Automatización de procesos">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-              <circle cx="9" cy="7" r="4"/>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.47M16 3.13a4 4 0 0 1 0 7.75"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">Automatización de procesos</h3>
-          <p class="servicio-description">Automatización de procesos y productividad.</p>
-        </article>
-        <article class="servicio-card" aria-label="Liderazgo y gestión de equipos">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 10a2 2 0 1 1-4 0v2a2 2 0 0 0 4 0z"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">Liderazgo y gestión de equipos</h3>
-          <p class="servicio-description">Estructuración y liderazgo de áreas y equipos tecnológicos.</p>
-        </article>
-        <article class="servicio-card" aria-label="IA e innovación">
-          <div class="servicio-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </div>
-          <h3 class="servicio-title">IA e innovación</h3>
-          <p class="servicio-description">Evaluación y adopción estratégica de soluciones digitales e IA.</p>
-        </article>
-      </div>
-      <a href="/es/servicios" class="btn btn-secondary">Ver todos los servicios →</a>
-    </div>
-  </section>
-
-  <!-- Banner de contacto -->
-  <section class="banner-contacto" aria-labelledby="contacto-title">
-    <div class="container">
-      <div class="banner-content">
-        <h2 id="contacto-title" class="section-title">¿Hablamos?</h2>
-        <p>Estoy disponible para impulsar tus ideas y proyectos.</p>
-        <div class="banner-ctas">
-          <a href="/es/sobre-mi" class="btn btn-primary">Perfil ejecutivo →</a>
-          <a href="/es/contacto" class="btn btn-secondary">Consultoría →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</BaseLayout>
+<script type="application/ld+json" set:html={JSON.stringify(schemaPerson)} />
+<script type="application/ld+json" set:html={JSON.stringify(schemaWebPage)} />
+<script type="application/ld+json" set:html={JSON.stringify(schemaBreadcrumb)} />
+</head>
+<body>
+<div class="page">
+<header class="s hero" id="inicio" style="--sh:518">
+<img class="a photo" style="--x:480;--y:0;--w:544;--h:518;" src="/assets/hero.jpg" alt="Raúl Oidor">
+<div class="a fade" style="--x:440;--y:0;--w:260;--h:518;"></div>
+<svg class="a logo" style="--x:42;--y:20;--w:32;--h:30;" viewBox="0 0 36 34" aria-hidden="true"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg>
+<a class="a t b" style="--x:91;--y:25;--fs:17;--lh:22;" href="#inicio" data-w="85">Raúl Oidor</a>
+<nav aria-label="Principal">
+<a class="a t nl on" style="--x:292;--y:28;--fs:12.5;--lh:16;" href="#inicio" data-w="31">Inicio</a>
+<a class="a t nl" style="--x:349;--y:28;--fs:12.5;--lh:16;" href="#proyectos" data-w="58">Proyectos</a>
+<a class="a t nl" style="--x:434;--y:28;--fs:12.5;--lh:16;" href="#servicios" data-w="53">Servicios</a>
+<a class="a t nl" style="--x:513;--y:28;--fs:12.5;--lh:16;" href="#sobre-mi" data-w="52">Sobre mí</a>
+<a class="a t nl" style="--x:590;--y:28;--fs:12.5;--lh:16;" href="#contacto" data-w="54">Contacto</a>
+<a class="a t nl" style="--x:670;--y:28;--fs:12.5;--lh:16;" href="https://autoworkia.com" data-w="84">AutoWorkIA ↗</a>
+</nav>
+<a class="a t lang" style="--x:939;--y:28;--fs:12.5;--lh:16;" href="/en/" data-w="47">ES <em>|</em> EN</a>
+<p class="a t kicker light" style="--x:47;--y:123;--fs:12.5;--lh:16;" data-w="206">LIDERAZGO TECNOLÓGICO</p>
+<i class="a rule" style="--x:265;--y:131;--w:32;--h:1.5;"></i>
+<h1>
+<span class="a t h1" style="--x:47;--y:157;--fs:43.3;--lh:48;" data-w="414">Conecto tecnología,</span>
+<span class="a t h1" style="--x:47;--y:205;--fs:43.3;--lh:48;" data-w="427">personas <b>y</b> estrategia</span>
+<span class="a t h1" style="--x:47;--y:253;--fs:43.3;--lh:48;" data-w="533">para <b>transformar negocios.</b></span>
+</h1>
+<p class="a t sub" style="--x:47;--y:322;--fs:15;--lh:20;" data-w="414">Más de 10 años liderando proyectos de transformación digital,</p>
+<p class="a t sub" style="--x:47;--y:347;--fs:15;--lh:20;" data-w="418">automatización y productividad en empresas de Latinoamérica.</p>
+<a class="a btn pri" style="--x:47;--y:401;--w:161;--h:42;--fs:14;" href="#sobre-mi"><span data-fit>Perfil ejecutivo</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a btn ghost" style="--x:233;--y:401;--w:139;--h:42;--fs:14;" href="#contacto"><span data-fit>Consultoría</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</header>
+<main>
+<section class="s stats" style="--sh:107" aria-label="Cifras">
+<svg class="a ico" style="--x:46;--y:26;--w:42;--h:42;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6v3H9z"/></svg>
+<svg class="a ico" style="--x:281;--y:24;--w:45;--h:45;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="7" r="3.6"/><circle cx="4.500" cy="9" r="2.500"/><circle cx="19.500" cy="9" r="2.500"/><path d="M6 19v-2.500c0-3 3-4.500 6-4.500s6 1.500 6 4.500V19zM0 18v-2c0-2.500 2.500-4 5.500-3.500C4.500 14 4.500 15 4.500 18zM24 18v-2c0-2.500-2.500-4-5.500-3.500 1 1.500 1 2.500 1 5.500z"/></g></svg>
+<svg class="a ico" style="--x:523;--y:27;--w:41;--h:41;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.500 8l9.500 5 9.500-5zM2.500 12.500l9.500 5 9.500-5M2.500 17l9.500 5 9.500-5"/></svg>
+<svg class="a ico" style="--x:792;--y:27;--w:41;--h:41;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c3-2 6-1.500 7-1 .500 1 1 4-1 7l-6 7-7-7zM7 10H4l-2 4 5 0M14 17v3l-4 2 0-5M5 17c-2 .500-2.500 3-2.500 4.500 1.500 0 4-.500 4.500-2.500"/><circle cx="15.500" cy="8.500" r="1.800"/></svg>
+<div class="stat">
+<p class="a t " style="--x:116;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="37">+10</p>
+<p class="a t " style="--x:116;--y:48;--fs:15;--lh:20;font-weight:500;" data-w="54">años de</p>
+<p class="a t dim" style="--x:116;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="76">experiencia</p>
+</div>
+<div class="stat">
+<p class="a t " style="--x:352;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="83">Hasta 15</p>
+<p class="a t " style="--x:352;--y:48;--fs:15;--lh:20;font-weight:500;" data-w="66">personas</p>
+<p class="a t dim" style="--x:352;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="74">en equipos</p>
+</div>
+<div class="stat">
+<p class="a t " style="--x:593;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="113">COP 500M –</p>
+<p class="a t " style="--x:593;--y:45;--fs:19;--lh:20;font-weight:700;" data-w="68">2.500M</p>
+<p class="a t dim" style="--x:593;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="87">en proyectos</p>
+</div>
+<div class="stat">
+<p class="a t " style="--x:860;--y:27;--fs:15;--lh:20;font-weight:600;" data-w="112">Transformación</p>
+<p class="a t " style="--x:860;--y:48;--fs:15;--lh:20;font-weight:600;" data-w="46">digital</p>
+</div>
+<i class="a vline" style="--x:237;--y:27;--w:1;--h:42;"></i>
+<i class="a vline" style="--x:477;--y:27;--w:1;--h:42;"></i>
+<i class="a vline" style="--x:748;--y:27;--w:1;--h:42;"></i>
+</section>
+<section class="s path" id="sobre-mi" style="--sh:320">
+<p class="a t kicker" style="--x:37;--y:35;--fs:12.5;--lh:16;" data-w="126">MI TRAYECTORIA</p>
+<i class="a rule" style="--x:175;--y:43;--w:31;--h:1.5;"></i>
+<h2 class="a t dk" style="--x:37;--y:64;--fs:29;--lh:33;" ><span data-w="314">Experiencia que genera</span><span data-w="142">resultados</span></h2>
+<p class="a t body" style="--x:37;--y:145;--fs:13.5;--lh:21;" ><span data-w="327">He liderado iniciativas estratégicas en tecnología,</span><span data-w="363">automatización y gestión de proyectos en sectores como</span><span data-w="355">retail, distribución, logística y servicios empresariales.</span></p>
+<a class="a btn line" style="--x:37;--y:232;--w:253;--h:36;--fs:13;" href="#sobre-mi"><span data-fit>Conoce más sobre mi experiencia</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<div id="proyectos">
+<h2 class="a t kicker" style="--x:438;--y:35;--fs:12.5;--lh:16;" data-w="193">PROYECTOS DESTACADOS</h2>
+<i class="a rule" style="--x:641;--y:43;--w:31;--h:1.5;"></i>
+<div class="cards">
+<article class="a card" style="--x:438;--y:64;--w:176;--h:213;">
+<img src="/assets/cafam.jpg" alt="CAFAM">
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="48">CAFAM</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="121">Transformación digital</span><span data-w="92">y automatización</span></p>
+<i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">Ver caso</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+<article class="a card" style="--x:625;--y:64;--w:176;--h:213;">
+<img src="/assets/omega.jpg" alt="Omega Suite CRM">
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="112">Omega Suite CRM</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="140">Optimización de procesos</span><span data-w="86">y productividad</span></p>
+<i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">Ver caso</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+<article class="a card" style="--x:812;--y:64;--w:176;--h:213;">
+<img src="/assets/herpo.jpg" alt="HERPO ERP">
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="75">HERPO ERP</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="125">Integración y eficiencia</span><span data-w="48">operativa</span></p>
+<i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">Ver caso</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+</div>
+</div>
+</section>
+<section class="s services" id="servicios" style="--sh:268">
+<p class="a t kicker" style="--x:37;--y:40;--fs:12.5;--lh:16;" data-w="163">NUESTROS SERVICIOS</p>
+<i class="a rule" style="--x:212;--y:48;--w:30;--h:1.5;"></i>
+<h2 class="a t dk" style="--x:37;--y:66;--fs:27;--lh:29.5;" ><span data-w="305">Soluciones estratégicas</span><span data-w="377">para el crecimiento sostenible</span></h2>
+<p class="a t body" style="--x:37;--y:136;--fs:14.5;--lh:22;" ><span data-w="367">Acompaño a las organizaciones en su camino hacia la</span><span data-w="262">innovación y la transformación digital.</span></p>
+<a class="a btn dark" style="--x:37;--y:192;--w:204;--h:35;--fs:13;" href="#servicios"><span data-fit>Ver todos los servicios</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<ul>
+<li>
+<svg class="a ico blue" style="--x:531;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l5-7 3 2 4-6M15 9a3 3 0 1 0 0-.100M6 7a2.500 2.500 0 1 0 0-.100M17 13l4 3-2 4"/></svg>
+<p class="a t svc" style="--x:531;--y:62;--fs:13.5;--lh:18;" ><span data-w="75">Consultoría</span><span data-w="73">estratégica</span></p>
+</li>
+<li>
+<svg class="a ico blue" style="--x:687;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4M16 2v4M4 9h16M8 13h8v4H8z"/></svg>
+<p class="a t svc" style="--x:687;--y:62;--fs:13.5;--lh:18;" ><span data-w="80">Dirección de</span><span data-w="62">proyectos</span></p>
+</li>
+<li>
+<svg class="a ico blue" style="--x:860;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7c0-4 7-4 7 0 4-1 7 2 5 5 3 3-1 8-5 6-1 4-8 3-7-1-5 1-6-6-2-7-2-2 0-4 2-3z"/></svg>
+<p class="a t svc" style="--x:860;--y:62;--fs:13.5;--lh:18;" ><span data-w="106">Transformación</span><span data-w="41">digital</span></p>
+</li>
+<li>
+<svg class="a ico blue" style="--x:531;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M10 2h4l.500 3 2 1 3-1.500 2 3.500-2.500 2v2l2.500 2-2 3.500-3-1.500-2 1-.500 3h-4l-.500-3-2-1-3 1.500-2-3.500L5 13v-2L2.500 9l2-3.500 3 1.500 2-1z"/></svg>
+<p class="a t svc" style="--x:531;--y:160;--fs:13.5;--lh:18;" ><span data-w="101">Automatización</span><span data-w="78">de procesos</span></p>
+</li>
+<li>
+<svg class="a ico blue" style="--x:687;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><circle cx="4.500" cy="10" r="2.200"/><circle cx="19.500" cy="10" r="2.200"/><path d="M7 20v-2c0-6 10-6 10 0v2zM1 19c0-4 2-5 5-4.500M23 19c0-4-2-5-5-4.500"/></svg>
+<p class="a t svc" style="--x:687;--y:160;--fs:13.5;--lh:18;" ><span data-w="73">Liderazgo y</span><span data-w="119">gestión de equipos</span></p>
+</li>
+<li>
+<svg class="a ico blue" style="--x:860;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 4h4v4l3 2-3 2v4h-4l-3 4-3-4H5v-4l-3-2 3-2V6h4z"/><circle cx="12" cy="12" r="3"/></svg>
+<p class="a t svc" style="--x:860;--y:160;--fs:13.5;--lh:18;" ><span data-w="98">IA e innovación</span></p>
+</li>
+</ul>
+<i class="a vline soft" style="--x:502;--y:30;--w:1;--h:163;"></i>
+<i class="a vline soft" style="--x:658;--y:30;--w:1;--h:163;"></i>
+<i class="a vline soft" style="--x:832;--y:30;--w:1;--h:163;"></i>
+<i class="a hline" style="--x:531;--y:122;--w:103;--h:1;"></i>
+<i class="a hline" style="--x:687;--y:122;--w:120;--h:1;"></i>
+<i class="a hline" style="--x:860;--y:122;--w:103;--h:1;"></i>
+</section>
+<section class="s cta" id="contacto" style="--sh:203">
+<img class="a city" style="--x:390;--y:0;--w:634;--h:203;" src="/assets/ciudad.jpg" alt="">
+<div class="a fade" style="--x:390;--y:0;--w:150;--h:203;"></div>
+<h2 class="a t " style="--x:43;--y:39;--fs:29;--lh:34;" data-w="174">¿Hablamos?</h2>
+<p class="a t " style="--x:43;--y:78;--fs:14;--lh:20;" data-w="362">Estoy disponible para impulsar tus ideas y proyectos.</p>
+<a class="a btn pri" style="--x:44;--y:119;--w:156;--h:40;--fs:14;" href="#sobre-mi"><span data-fit>Perfil ejecutivo</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a btn ghost" style="--x:224;--y:119;--w:136;--h:40;--fs:14;" href="#contacto"><span data-fit>Consultoría</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</section>
+</main>
+<footer class="s foot" style="--sh:120">
+<svg class="a logo" style="--x:37;--y:35;--w:32;--h:30;" viewBox="0 0 36 34" aria-hidden="true"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg>
+<p class="a t b" style="--x:92;--y:40;--fs:17;--lh:22;" data-w="91">Raúl Oidor</p>
+<nav aria-label="Pie de página">
+<a class="a t fl" style="--x:235;--y:43;--fs:10.5;--lh:16;" href="#inicio" data-w="26">Inicio</a>
+<a class="a t fl" style="--x:283;--y:43;--fs:10.5;--lh:16;" href="#proyectos" data-w="49">Proyectos</a>
+<a class="a t fl" style="--x:353;--y:43;--fs:10.5;--lh:16;" href="#servicios" data-w="44">Servicios</a>
+<a class="a t fl" style="--x:419;--y:43;--fs:10.5;--lh:16;" href="#sobre-mi" data-w="43">Sobre mí</a>
+<a class="a t fl" style="--x:483;--y:43;--fs:10.5;--lh:16;" href="#contacto" data-w="45">Contacto</a>
+<a class="a t fl" style="--x:550;--y:43;--fs:10.5;--lh:16;" href="https://autoworkia.com" data-w="71">AutoWorkIA ↗</a>
+</nav>
+<a class="a social" style="--x:691;--y:41;--w:22;--h:22;" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#0a1830">in</text></svg></a>
+<a class="a social" style="--x:724;--y:41;--w:22;--h:22;" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><path d="M9 7l9 5-9 5z" fill="#0a1830"/></svg></a>
+<a class="a social" style="--x:760;--y:41;--w:22;--h:22;" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><rect x="5" y="5" width="14" height="14" rx="5" fill="none" stroke="#0a1830" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#0a1830" stroke-width="2"/></svg></a>
+<i class="a vline" style="--x:807;--y:34;--w:1;--h:33;"></i>
+<p class="a t copy" style="--x:832;--y:45;--fs:7;--lh:11;" data-w="155">© 2026 Raúl Oidor. Todos los derechos reservados.</p>
+</footer>
+</div>
+<script src="/scripts/claude-home.js" is:inline></script>
+</body>
+</html>
