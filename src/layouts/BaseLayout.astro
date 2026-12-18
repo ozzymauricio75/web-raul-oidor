@@ -1,0 +1,99 @@
+---
+// Layout base compartido para todas las páginas
+// Gestiona lang, hreflang, canonical, metaetiquetas y JSON-LD
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const { lang, title, metaTitle, metaDescription, canonicalUrl, alternateUrl, ogImage } = Astro.props;
+
+const siteName = lang === 'es' ? 'Raúl Oidor — Liderazgo Tecnológico y Consultoría' : 'Raúl Oidor — Technology Leadership and Consulting';
+const finalTitle = metaTitle || title || siteName;
+const finalDescription = metaDescription || 'Perfil profesional, servicios de consultoría y casos de liderazgo tecnológico.';
+const pageLang = lang || 'es';
+const pageCanonical = canonicalUrl || Astro.url.origin + Astro.url.pathname;
+const pageAlternate = alternateUrl || (pageLang === 'es' ? Astro.url.origin + '/en' + Astro.url.pathname.replace('/es', '') : Astro.url.origin + '/es' + Astro.url.pathname.replace('/en', ''));
+const pageOgImage = ogImage || '/public/images/foto-perfil.png';
+
+const schemaPerson = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Raúl Oidor',
+  url: pageCanonical,
+  image: pageOgImage,
+  jobTitle: lang === 'es' ? 'Líder de Tecnología y Consultor' : 'Technology Leader and Consultant',
+  knowsAbout: ['Liderazgo tecnológico', 'Transformación digital', 'Automatización de procesos', 'Productividad'],
+};
+
+const schemaWebPage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: finalTitle,
+  url: pageCanonical,
+  inLanguage: pageLang,
+  isPartOf: {
+    '@type': 'WebSite',
+    name: siteName,
+    url: Astro.url.origin,
+  },
+};
+
+const schemaBreadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: lang === 'es' ? 'Inicio' : 'Home',
+      item: Astro.url.origin + (lang === 'es' ? '/es/' : '/en/'),
+    },
+  ],
+};
+---
+
+<!DOCTYPE html>
+<html lang={pageLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={finalDescription} />
+    <meta name="language" content={pageLang} />
+
+    <title>{finalTitle}</title>
+
+    <link rel="canonical" href={pageCanonical} />
+    <link rel="alternate" hreflang={pageLang} href={pageCanonical} />
+    <link rel="alternate" hreflang={pageLang === 'es' ? 'en' : 'es'} href={pageAlternate} />
+    <link rel="alternate" hreflang="x-default" href={pageLang === 'es' ? pageCanonical : pageAlternate} />
+
+    <meta property="og:title" content={finalTitle} />
+    <meta property="og:description" content={finalDescription} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={pageCanonical} />
+    <meta property="og:image" content={pageOgImage} />
+    <meta property="og:locale" content={pageLang === 'es' ? 'es_ES' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;1,400;1,500&family=Manrope:wght@500;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/styles/global.css" />
+    <link rel="stylesheet" href="/styles/home.css" />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaPerson)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaWebPage)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schemaBreadcrumb)} />
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

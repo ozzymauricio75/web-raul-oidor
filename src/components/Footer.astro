@@ -1,0 +1,120 @@
+---
+// Componente Footer / Pie de página
+// Reutilizado en todas las páginas del sitio
+
+const currentUrl = Astro.url.pathname;
+const lang = currentUrl.startsWith('/en/') ? 'en' : 'es';
+
+const footerEs = {
+  copyright: '© 2006 Raúl Oidor. Todos los derechos reservados.',
+  privacyPolicyUrl: null,
+  socialLinks: {
+    linkedIn: 'https://www.linkedin.com/in/rauloidor',
+  },
+};
+
+const footerEn = {
+  copyright: '© 2006 Raúl Oidor. All rights reserved.',
+  privacyPolicyUrl: null,
+  socialLinks: {
+    linkedIn: 'https://www.linkedin.com/in/rauloidor',
+  },
+};
+
+const footer = lang === 'en' ? footerEn : footerEs;
+
+const navEs = [
+  { label: 'Inicio', url: '/es/' },
+  { label: 'Proyectos', url: '/es/casos-proyectos' },
+  { label: 'Servicios', url: '/es/servicios' },
+  { label: 'Sobre mí', url: '/es/sobre-mi' },
+  { label: 'Contacto', url: '/es/contacto' },
+  { label: 'AutoWorkIA', url: 'https://autoworkia.com', external: true },
+];
+
+const navEn = [
+  { label: 'Home', url: '/en/' },
+  { label: 'Cases', url: '/en/cases-projects' },
+  { label: 'Services', url: '/en/services' },
+  { label: 'About me', url: '/en/about-me' },
+  { label: 'Contact', url: '/en/contact' },
+  { label: 'AutoWorkIA', url: 'https://autoworkia.com', external: true },
+];
+
+const navItems = lang === 'en' ? navEn : navEs;
+---
+
+<footer class="site-footer" lang={lang}>
+  <div class="footer-grid container">
+    <div class="footer-brand">
+      <div class="footer-brand-mark" aria-hidden="true">R</div>
+      <a href={lang === 'es' ? '/es/' : '/en/'} class="footer-brand-name" aria-label="Raúl Oidor — Inicio">
+        Raúl Oidor
+      </a>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-text">
+        Líder de tecnología con experiencia en transformación digital, automatización y productividad.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Menú</h2>
+      <ul class="footer-links">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.url}
+              rel={item.external ? 'external nofollow noopener' : undefined}
+              target={item.external ? '_blank' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h2 class="footer-heading">Redes sociales</h2>
+      <div class="footer-social">
+        <a
+          href={footer.socialLinks.linkedIn}
+          target="_blank"
+          rel="external nofollow noopener"
+          aria-label="LinkedIn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-1 16h-4v-4h4zm0-8h-4v-3c0-1.664 1.352-3 3-3s3 1.336 3 3zM7 8h4v8H7zM5 5c0-1.664 1.352-3 3-3s3 1.336 3 3v2H5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom container">
+    <span class="footer-copyright">{footer.copyright}</span>
+    {footer.privacyPolicyUrl ? (
+      <a href={footer.privacyPolicyUrl} class="footer-privacy" style={{ fontSize: '12px', color: 'rgba(244, 242, 237, 0.5)' }}>
+        Política de tratamiento de datos
+      </a>
+    ) : null}
+  </div>
+</footer>
+
+<style is:global>
+  .site-footer .footer-brand-mark {
+    font-family: var(--font-heading);
+    width: 32px;
+    height: 32px;
+    background-color: var(--color-azul-profundo);
+    border-radius: var(--radius-estandar);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-h3);
+    color: var(--color-marfil);
+  }
+</style>
