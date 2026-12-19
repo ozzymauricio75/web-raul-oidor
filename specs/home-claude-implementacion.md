@@ -2,7 +2,7 @@
 
 **Proyecto:** Sitio web profesional Raúl Oidor (Etapa 1, MVP)  
 **Rama de trabajo:** `feature/home-claude`  
-**Estado:** APROBADO  
+**Estado:** Implementado
 **Fecha:** 17 de diciembre de 2026  
 **Versión:** 1.0 (aprobado)
 
@@ -170,7 +170,7 @@ El HOME implementado en Astro debe conservar la apariencia del HTML/CSS original
 
 ## 11. Estado y aprobación
 
-**Estado actual:** APROBADO.
+**Estado actual:** IMPLEMENTADO.
 
 **Implementación:** completada. Ver resultados en la sección de entregables.
 
