@@ -1,0 +1,84 @@
+{
+ "slug": "app-web-empresa-inversiones",
+ "kicker": "Project · Investments",
+ "title": [
+  "Mobile app and website for an",
+  "investment company",
+  "."
+ ],
+ "lead": "A mobile app for iOS and Android and a responsive One Page corporate website that strengthen the company's digital presence.",
+ "stats": [
+  [
+   "Investments",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "iOS + Android",
+   "Mobile app"
+  ],
+  [
+   "One Page",
+   "Website"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Showcase the portfolio and reach more users",
+   "p": "The company wanted to strengthen its digital presence, present its service portfolio and make its channels easier to reach with a mobile app."
+  },
+  {
+   "k": "The solution",
+   "h": "Mobile app and corporate website",
+   "p": "I led the development of both pieces:",
+   "list": [
+    "Mobile application for iOS and Android, built in Flutter.",
+    "Responsive One Page corporate website with section navigation.",
+    "Web and responsive prototypes.",
+    "Calls to action to download the app.",
+    "Corporate identity and partner companies.",
+    "Quality assurance (QA) and deployment to the defined server."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I managed requirements and planning, coordinated design and development, validated prototypes, followed up quality testing and coordinated go-live."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "A mobile app available for iOS and Android.",
+    "A responsive corporate website presenting the services.",
+    "A clear strategy to promote the app download."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Investment company"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "Flutter · Web development · Scrum"
+  ],
+  [
+   "Deliverables",
+   "Mobile app + website"
+  ]
+ ],
+ "meta": [
+  "Mobile app and website for an investment company | Raúl Oidor",
+  "iOS and Android app and responsive One Page website for an investment company, led by Raúl Oidor."
+ ]
+}

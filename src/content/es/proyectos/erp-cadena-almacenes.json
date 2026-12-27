@@ -1,0 +1,83 @@
+{
+ "slug": "erp-cadena-almacenes",
+ "kicker": "Proyecto · Retail de prendas de vestir",
+ "title": [
+  "ERP a la medida para una cadena de",
+  "40 puntos de venta",
+  "."
+ ],
+ "lead": "Un sistema ERP desarrollado a la medida que centraliza compras, inventarios y ventas al detalle de una cadena de almacenes de prendas de vestir.",
+ "stats": [
+  [
+   "Retail de prendas de vestir",
+   "Sector"
+  ],
+  [
+   "Director / Líder de desarrollo",
+   "Mi rol"
+  ],
+  [
+   "40",
+   "Puntos de venta"
+  ],
+  [
+   "PHP · MySQL",
+   "Tecnología"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Controlar la operación de muchos puntos de venta",
+   "p": "La cadena necesitaba centralizar y controlar sus principales procesos comerciales y operativos en 40 puntos de venta, con una sola fuente de información."
+  },
+  {
+   "k": "La solución",
+   "h": "Un ERP a la medida, multisede",
+   "p": "Dirigí la implementación de un ERP desarrollado a la medida con PHP, MySQL y JavaScript:",
+   "list": [
+    "Gestión de compras: adquisición de mercancía.",
+    "Gestión de inventarios: existencias, movimientos y disponibilidad.",
+    "Gestión de ventas al detalle en cada punto de venta.",
+    "Operación multisede: información y operaciones de los 40 puntos.",
+    "Centralización de la información comercial y de inventario."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección, desarrollo y coordinación",
+   "p": "Dirigí la implementación, levanté los requerimientos, definí funcionalidades, coordiné el desarrollo y participé como desarrollador, articulando los procesos del negocio con la solución."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Compras, inventarios y ventas de los 40 puntos de venta en una sola plataforma.",
+    "Control centralizado de existencias y movimientos de mercancía.",
+    "Información unificada para la gestión de toda la cadena."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Cadena de almacenes de prendas de vestir"
+  ],
+  [
+   "Rol",
+   "Director / Líder de desarrollo / Desarrollador"
+  ],
+  [
+   "Tecnologías",
+   "PHP · MySQL · JavaScript · Scrum"
+  ],
+  [
+   "Escala",
+   "40 puntos de venta"
+  ]
+ ],
+ "meta": [
+  "ERP a la medida para una cadena de 40 puntos de venta | Raúl Oidor",
+  "ERP desarrollado a la medida para centralizar compras, inventarios y ventas de 40 puntos de venta, dirigido por Raúl Oidor."
+ ]
+}

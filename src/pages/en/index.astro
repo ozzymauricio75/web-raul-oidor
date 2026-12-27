@@ -1,199 +1,136 @@
 ---
-// Página de inicio — Inglés
-// Diseño visual fidelidad: implementación de Claude (fuente de verdad)
-// SEO: lang, hreflang, canonical, Schema.org gestionados aquí
-
-const lang = 'en';
-const currentUrl = Astro.url.pathname; // /en/
-const alternateUrl = currentUrl.replace('/en', '/es'); // /es (sin trailing slash)
-const canonicalUrl = `https://raul-oidor.com${currentUrl}`;
-const alternateHref = `https://raul-oidor.com${alternateUrl}`;
-const xDefaultHref = `https://raul-oidor.com/es/`; // x-default apunta a español
-
-const schemaPerson = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Raúl Oidor',
-  url: canonicalUrl,
-  image: '/assets/hero.jpg',
-  jobTitle: 'Technology Leader and Consultant',
-  knowsAbout: ['Technology leadership', 'Digital transformation', 'Process automation', 'Productivity'],
-};
-
-const schemaWebPage = {
-  '@context': 'https://schema.org',
-  '@type': 'WebPage',
-  name: 'Raúl Oidor | Technology that transforms businesses',
-  url: canonicalUrl,
-  inLanguage: 'en',
-  isPartOf: {
-    '@type': 'WebSite',
-    name: 'Raúl Oidor — Technology Leadership and Consulting',
-    url: 'https://raul-oidor.com',
-  },
-};
-
-const schemaBreadcrumb = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'Home',
-      item: 'https://raul-oidor.com/en/',
-    },
-  ],
-};
+import Base from '../../layouts/Base.astro';
+import page from '../../content/en/home.json';
+import common from '../../content/en/common.json';
+import site from '../../data/site.json';
+const t = page.text;
+const c = common;
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Raúl Oidor | Technology that transforms businesses</title>
-<meta name="description" content="I connect technology, people and strategy to transform businesses.">
-<link rel="stylesheet" href="/styles/claude-home.css" is:inline />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data:; font-src 'self' https://fonts.gstatic.com; connect-src 'self';" />
+<Base lang="en" pageId="home" title={page.meta.title} description={page.meta.description} variant="home">
 
-<link rel="canonical" href={canonicalUrl} />
-<link rel="alternate" hreflang="en" href={canonicalUrl} />
-<link rel="alternate" hreflang="es" href={alternateHref} />
-<link rel="alternate" hreflang="x-default" href={xDefaultHref} />
-
-<script type="application/ld+json" set:html={JSON.stringify(schemaPerson)} />
-<script type="application/ld+json" set:html={JSON.stringify(schemaWebPage)} />
-<script type="application/ld+json" set:html={JSON.stringify(schemaBreadcrumb)} />
-</head>
-<body>
+<a class="skip" href="#main">{c["common.ir-al-contenido"]}</a>
 <div class="page">
 <header class="s hero" id="inicio" style="--sh:518">
-<picture><source media="(max-width:700px)" srcset="/assets/hero-mobile.png" type="image/png"><img class="a photo" style="--x:480;--y:0;--w:544;--h:518;" src="/assets/hero.jpg" alt="Raúl Oidor"></picture>
+<img class="a photo" style="--x:480;--y:0;--w:544;--h:518;" src="/images/hero.jpg" alt={t["inicio.01"]}>
 <div class="a fade" style="--x:440;--y:0;--w:260;--h:518;"></div>
 <svg class="a logo" style="--x:42;--y:20;--w:32;--h:30;" viewBox="0 0 36 34" aria-hidden="true"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg>
-<a class="a t b" style="--x:91;--y:25;--fs:17;--lh:22;" href="#inicio" data-w="85">Raúl Oidor</a>
-<button class="a mobile-menu-btn" style="--x:42;--y:28;--w:32;--h:30;--fs:12.5;--lh:16;" aria-label="Open menu" aria-expanded="false">☰</button>
-<nav aria-label="Principal">
-<button class="a mobile-menu-close" style="--x:330;--y:20;--w:30;--h:30;" aria-label="Close menu">✕</button>
-<div class="mobile-menu-brand" aria-hidden="true">
-<svg class="logo" viewBox="0 0 36 34"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg>
-<span>Raúl Oidor</span>
-</div>
-<a class="a t nl on" style="--x:292;--y:28;--fs:12.5;--lh:16;" href="#inicio" data-w="35">Home</a>
-<a class="a t nl" style="--x:349;--y:28;--fs:12.5;--lh:16;" href="#proyectos" data-w="49">Projects</a>
-<a class="a t nl" style="--x:434;--y:28;--fs:12.5;--lh:16;" href="#servicios" data-w="52">Services</a>
-<a class="a t nl" style="--x:513;--y:28;--fs:12.5;--lh:16;" href="#sobre-mi" data-w="58">About me</a>
-<a class="a t nl" style="--x:590;--y:28;--fs:12.5;--lh:16;" href="#contacto" data-w="47">Contact</a>
-<a class="a t nl" style="--x:670;--y:28;--fs:12.5;--lh:16;" href="https://autoworkia.com" data-w="84">AutoWorkIA ↗</a>
+<a class="a t b" style="--x:91;--y:25;--fs:17;--lh:22;" href="/en/" data-x="85">{t["inicio.02"]}</a>
+<button class="burger" type="button" aria-label={t["inicio.03"]} aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><div class="scrim"></div><div class="menu" id="menu"><div class="mhead"><svg viewBox="0 0 36 34" aria-hidden="true"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg><b>{c["common.raul-oidor"]}</b><button class="mclose" type="button" aria-label={c["common.cerrar-menu"]}><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+<nav aria-label={c["common.principal"]}>
+<a class="a t nl on" style="--x:292;--y:28;--fs:12.5;--lh:16;" href="/en/" data-x="35.3">{c["common.inicio"]}</a>
+<a class="a t nl" style="--x:353.8;--y:28;--fs:12.5;--lh:16;" href="/en/cases-projects/" data-x="48.7">{c["common.proyectos"]}</a>
+<a class="a t nl" style="--x:429.0;--y:28;--fs:12.5;--lh:16;" href="/en/services/" data-x="52.1">{c["common.servicios"]}</a>
+<a class="a t nl" style="--x:507.6;--y:28;--fs:12.5;--lh:16;" href="/en/about-me/" data-x="35.9">{c["common.sobre-mi"]}</a>
+<a class="a t nl" style="--x:570.0;--y:28;--fs:12.5;--lh:16;" href="/en/contact/" data-x="47.1">{c["common.contacto"]}</a>
+<a class="a t nl" style="--x:643.6;--y:28;--fs:12.5;--lh:16;" href="https://autoworkia.com" data-x="84.2">{c["common.autoworkia"]}</a>
 </nav>
-<a class="a t lang" style="--x:939;--y:28;--fs:12.5;--lh:16;" href="/es/" data-w="47"><span class="l-es">ES</span> <em>|</em> <span class="l-en">EN</span></a>
-<p class="a t kicker light" style="--x:47;--y:123;--fs:12.5;--lh:16;" data-w="168">TECHNOLOGY LEADERSHIP</p>
-<i class="a rule" style="--x:227;--y:131;--w:32;--h:1.5;"></i>
-<h1>
-<span class="a t h1" style="--x:47;--y:157;--fs:43.3;--lh:48;" data-w="457">I connect technology,</span>
-<span class="a t h1" style="--x:47;--y:205;--fs:43.3;--lh:48;" data-w="421">people <b>and</b> strategy</span>
-<span class="a t h1" style="--x:47;--y:253;--fs:43.3;--lh:48;" data-w="528">to <b>transform businesses.</b></span>
-</h1>
-<div class="hero-sub">
-<p class="a t sub" style="--x:47;--y:322;--fs:15;--lh:20;" data-w="350">More than 10 years leading digital transformation,</p>
-<p class="a t sub" style="--x:47;--y:347;--fs:15;--lh:20;" data-w="412">automation and productivity in Latin American companies.</p>
+<a class="a t lang" style="--x:939;--y:28;--fs:12.5;--lh:16;" href="/es/" data-x="47">ES <em>|</em> <span class="cur">EN</span></a>
 </div>
-<a class="a btn pri" style="--x:47;--y:401;--w:161;--h:42;--fs:14;" href="#sobre-mi"><span data-fit>Executive profile</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
-<a class="a btn ghost" style="--x:233;--y:401;--w:139;--h:42;--fs:14;" href="#contacto"><span data-fit>Consulting</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<p class="a t kicker light" style="--x:47;--y:123;--fs:12.5;--lh:16;" data-x="354.3">{t["inicio.04"]}</p>
+<i class="a rule" style="--x:413.3;--y:131;--w:32;--h:1.5;"></i>
+<h1>
+<span class="a t h1" style="--x:47;--y:157;--fs:43.3;--lh:48;" data-x="414">{t["inicio.05"]}</span>
+<span class="a t h1" style="--x:47;--y:205;--fs:43.3;--lh:48;" data-x="427">{t["inicio.06"]} <b>{t["inicio.07"]}</b> {t["inicio.08"]}</span>
+<span class="a t h1" style="--x:47;--y:253;--fs:43.3;--lh:48;" data-x="533">{t["inicio.09"]} <b>{t["inicio.10"]}</b></span>
+</h1>
+<p class="a t sub" style="--x:47;--y:322;--fs:15;--lh:20;" data-x="410.0">{t["inicio.11"]}</p>
+<p class="a t sub" style="--x:47;--y:347;--fs:15;--lh:20;" data-x="328.2">{t["inicio.12"]}</p>
+<a class="a btn pri" style="--x:47;--y:401;--w:174;--h:42;--fs:14;" href={site.cvRoutes.en.path} download><span data-fit>{t["inicio.13"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a btn ghost" style="--x:245;--y:401;--w:181;--h:42;--fs:14;" href="/en/contact/"><span data-fit>{t["inicio.14"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 </header>
-<main>
-<section class="s stats" style="--sh:107" aria-label="Figures">
+<main id="main">
+<section class="s stats" style="--sh:107" aria-label={t["s.01"]}>
 <svg class="a ico" style="--x:46;--y:26;--w:42;--h:42;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M12 14v4M8 21h8M9 18h6v3H9z"/></svg>
 <svg class="a ico" style="--x:281;--y:24;--w:45;--h:45;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="12" cy="7" r="3.6"/><circle cx="4.500" cy="9" r="2.500"/><circle cx="19.500" cy="9" r="2.500"/><path d="M6 19v-2.500c0-3 3-4.500 6-4.500s6 1.500 6 4.500V19zM0 18v-2c0-2.500 2.500-4 5.500-3.500C4.500 14 4.500 15 4.500 18zM24 18v-2c0-2.500-2.500-4-5.500-3.500 1 1.500 1 2.500 1 5.500z"/></g></svg>
 <svg class="a ico" style="--x:523;--y:27;--w:41;--h:41;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.500 8l9.500 5 9.500-5zM2.500 12.500l9.500 5 9.500-5M2.500 17l9.500 5 9.500-5"/></svg>
 <svg class="a ico" style="--x:792;--y:27;--w:41;--h:41;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c3-2 6-1.500 7-1 .500 1 1 4-1 7l-6 7-7-7zM7 10H4l-2 4 5 0M14 17v3l-4 2 0-5M5 17c-2 .500-2.500 3-2.500 4.500 1.500 0 4-.500 4.500-2.500"/><circle cx="15.500" cy="8.500" r="1.800"/></svg>
 <div class="stat">
-<p class="a t " style="--x:116;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="34">+10</p>
-<p class="a t " style="--x:116;--y:48;--fs:15;--lh:20;font-weight:500;" data-w="59">years of</p>
-<p class="a t dim" style="--x:116;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="79">experience</p>
+<p class="a t " style="--x:116;--y:24;--fs:19;--lh:20;font-weight:700;" data-x="37">{t["s.02"]}</p>
+<p class="a t " style="--x:116;--y:48;--fs:15;--lh:20;font-weight:500;" data-x="54">{t["s.03"]}</p>
+<p class="a t dim" style="--x:116;--y:68;--fs:15;--lh:20;font-weight:400;" data-x="76">{t["s.04"]}</p>
 </div>
 <div class="stat">
-<p class="a t " style="--x:352;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="73">Up to 15</p>
-<p class="a t " style="--x:352;--y:48;--fs:15;--lh:20;font-weight:500;" data-w="49">people</p>
-<p class="a t dim" style="--x:352;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="60">in teams</p>
+<p class="a t " style="--x:352;--y:24;--fs:19;--lh:20;font-weight:700;" data-x="37.7">{t["s.05"]}</p>
+<p class="a t " style="--x:352;--y:48;--fs:15;--lh:20;font-weight:500;" data-x="66">{t["s.06"]}</p>
+<p class="a t dim" style="--x:352;--y:68;--fs:15;--lh:20;font-weight:400;" data-x="74">{t["s.07"]}</p>
 </div>
 <div class="stat">
-<p class="a t " style="--x:593;--y:24;--fs:19;--lh:20;font-weight:700;" data-w="115">COP 500M –</p>
-<p class="a t " style="--x:593;--y:45;--fs:19;--lh:20;font-weight:700;" data-w="73">2.500M</p>
-<p class="a t dim" style="--x:593;--y:68;--fs:15;--lh:20;font-weight:400;" data-w="74">in projects</p>
+<p class="a t " style="--x:593;--y:24;--fs:19;--lh:20;font-weight:700;" data-x="109.8">{t["s.08"]}</p>
+<p class="a t " style="--x:593;--y:45;--fs:19;--lh:20;font-weight:700;" data-x="25.9">{t["s.09"]}</p>
+<p class="a t dim" style="--x:593;--y:68;--fs:15;--lh:20;font-weight:400;" data-x="87">{t["s.10"]}</p>
 </div>
 <div class="stat">
-<p class="a t " style="--x:860;--y:27;--fs:15;--lh:20;font-weight:600;" data-w="46">Digital</p>
-<p class="a t " style="--x:860;--y:48;--fs:15;--lh:20;font-weight:600;" data-w="108">transformation</p>
+<p class="a t " style="--x:860;--y:27;--fs:15;--lh:20;font-weight:600;" data-x="84.0">{t["s.11"]}</p>
+<p class="a t " style="--x:860;--y:48;--fs:15;--lh:20;font-weight:600;" data-x="77.7">{t["s.12"]}</p>
 </div>
 <i class="a vline" style="--x:237;--y:27;--w:1;--h:42;"></i>
 <i class="a vline" style="--x:477;--y:27;--w:1;--h:42;"></i>
 <i class="a vline" style="--x:748;--y:27;--w:1;--h:42;"></i>
 </section>
 <section class="s path" id="sobre-mi" style="--sh:320">
-<p class="a t kicker" style="--x:37;--y:35;--fs:12.5;--lh:16;" data-w="107">MY TRAJECTORY</p>
-<i class="a rule" style="--x:156;--y:43;--w:31;--h:1.5;"></i>
-<h2 class="a t dk" style="--x:37;--y:64;--fs:29;--lh:33;" ><span data-w="373">Experience that generates</span><span data-w="98">results</span></h2>
-<p class="a t body" style="--x:37;--y:145;--fs:13.5;--lh:21;" ><span data-w="278">I have led strategic initiatives in technology,</span><span data-w="353">automation and project management in sectors such as</span><span data-w="321">retail, distribution, logistics and business services.</span></p>
-<a class="a btn line" style="--x:37;--y:232;--w:253;--h:36;--fs:13;" href="#sobre-mi"><span data-fit>Learn more about my experience</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<p class="a t kicker" style="--x:37;--y:35;--fs:12.5;--lh:16;" data-x="1">{t["sobre_mi.01"]}</p>
+<i class="a rule" style="--x:168.3;--y:43;--w:31;--h:1.5;"></i>
+<h2 class="a t dk" style="--x:37;--y:64;--fs:29;--lh:33;" ><span data-x="314">{t["sobre_mi.02"]}</span><span data-x="142">{t["sobre_mi.03"]}</span></h2>
+<p class="a t body" style="--x:37;--y:145;--fs:13.5;--lh:21;" ><span data-x="327">{t["sobre_mi.04"]}</span><span data-x="363">{t["sobre_mi.05"]}</span><span data-x="355">{t["sobre_mi.06"]}</span></p>
+<a class="a btn line" style="--x:37;--y:232;--w:268;--h:36;--fs:13;" href="/en/about-me/"><span data-fit>{t["sobre_mi.07"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 <div id="proyectos">
-<h2 class="a t kicker" style="--x:438;--y:35;--fs:12.5;--lh:16;" data-w="135">FEATURED PROJECTS</h2>
-<i class="a rule" style="--x:585;--y:43;--w:31;--h:1.5;"></i>
+<h2 class="a t kicker" style="--x:438;--y:35;--fs:12.5;--lh:16;" data-x="1">{t["sobre_mi.08"]}</h2>
+<i class="a rule" style="--x:593.0;--y:43;--w:31;--h:1.5;"></i>
 <div class="cards">
 <article class="a card" style="--x:438;--y:64;--w:176;--h:213;">
-<img src="/assets/cafam.jpg" alt="CAFAM">
-<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="45">CAFAM</h3>
-<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="117">Digital transformation</span><span data-w="84">and automation</span></p>
+<img src="/images/proyectos/erp-crm-seguridad-privada.webp" loading="lazy" decoding="async" alt={t["sobre_mi.14"]}>
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-x="96.7">{t["sobre_mi.15"]}</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-x="107.5">{t["sobre_mi.16"]}</span><span data-x="93.1">{t["sobre_mi.17"]}</span></p>
 <i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
-<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">View case</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="/en/cases-projects/erp-crm-seguridad-privada/"><span data-fit="46">{t["sobre_mi.18"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 </article>
 <article class="a card" style="--x:625;--y:64;--w:176;--h:213;">
-<img src="/assets/omega.jpg" alt="Omega Suite CRM">
-<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="110">Omega Suite CRM</h3>
-<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="113">Process optimization</span><span data-w="88">and productivity</span></p>
+<img src="/images/proyectos/ecommerce-cadena-droguerias.webp" loading="lazy" decoding="async" alt={t["sobre_mi.09"]}>
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-x="80.8">{t["sobre_mi.10"]}</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-x="95.9">{t["sobre_mi.11"]}</span><span data-x="45.2">{t["sobre_mi.12"]}</span></p>
 <i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
-<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">View case</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="/en/cases-projects/ecommerce-cadena-droguerias/"><span data-fit="46">{t["sobre_mi.13"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 </article>
 <article class="a card" style="--x:812;--y:64;--w:176;--h:213;">
-<img src="/assets/herpo.jpg" alt="HERPO ERP">
-<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-w="70">HERPO ERP</h3>
-<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-w="82">Integration and</span><span data-w="117">operational efficiency</span></p>
+<img src="/images/proyectos/erp-cadena-almacenes.webp" loading="lazy" decoding="async" alt={t["sobre_mi.19"]}>
+<h3 class="a t " style="--x:13;--y:107;--fs:12.5;--lh:16;" data-x="82.0">{t["sobre_mi.20"]}</h3>
+<p class="a t desc" style="--x:13;--y:129;--fs:11.5;--lh:15.5;" ><span data-x="85.2">{t["sobre_mi.21"]}</span><span data-x="90.8">{t["sobre_mi.22"]}</span></p>
 <i class="a sep" style="--x:13;--y:171;--w:150;--h:1;"></i>
-<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="#proyectos"><span data-fit="46">View case</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a t more" style="--x:13;--y:183;--fs:12;--lh:16;" href="/en/cases-projects/erp-cadena-almacenes/"><span data-fit="46">{t["sobre_mi.23"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 </article>
 </div>
 </div>
 </section>
 <section class="s services" id="servicios" style="--sh:268">
-<p class="a t kicker" style="--x:37;--y:40;--fs:12.5;--lh:16;" data-w="91">OUR SERVICES</p>
-<i class="a rule" style="--x:140;--y:48;--w:30;--h:1.5;"></i>
-<h2 class="a t dk" style="--x:37;--y:66;--fs:27;--lh:29.5;" ><span data-w="248">Strategic solutions</span><span data-w="297">for sustainable growth</span></h2>
-<p class="a t body" style="--x:37;--y:136;--fs:14.5;--lh:22;" ><span data-w="326">I accompany organizations on their path toward</span><span data-w="254">innovation and digital transformation.</span></p>
-<a class="a btn dark" style="--x:37;--y:192;--w:204;--h:35;--fs:13;" href="#servicios"><span data-fit>View all services</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<p class="a t kicker" style="--x:37;--y:40;--fs:12.5;--lh:16;" data-x="90.2">{t["servicios.01"]}</p>
+<i class="a rule" style="--x:139.2;--y:48;--w:30;--h:1.5;"></i>
+<h2 class="a t dk" style="--x:37;--y:66;--fs:27;--lh:29.5;" ><span data-x="305">{t["servicios.02"]}</span><span data-x="377">{t["servicios.03"]}</span></h2>
+<p class="a t body" style="--x:37;--y:136;--fs:14.5;--lh:22;" ><span data-x="367">{t["servicios.04"]}</span><span data-x="262">{t["servicios.05"]}</span></p>
+<a class="a btn dark" style="--x:37;--y:192;--w:167;--h:35;--fs:13;" href="/en/services/"><span data-fit>{t["servicios.06"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 <ul>
 <li>
-<svg class="a ico blue" style="--x:531;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l5-7 3 2 4-6M15 9a3 3 0 1 0 0-.100M6 7a2.500 2.500 0 1 0 0-.100M17 13l4 3-2 4"/></svg>
-<p class="a t svc" style="--x:531;--y:62;--fs:13.5;--lh:18;" ><span data-w="59">Strategic</span><span data-w="69">consulting</span></p>
+<svg class="a ico blue" style="--x:531;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4M16 2v4M4 9h16M8 13h8v4H8z"/></svg>
+<p class="a t svc" style="--x:531;--y:62;--fs:13.5;--lh:18;" ><span data-x="81.2">{t["servicios.07"]}</span><span data-x="85.5">{t["servicios.08"]}</span></p>
 </li>
 <li>
-<svg class="a ico blue" style="--x:687;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v17H4zM8 2v4M16 2v4M4 9h16M8 13h8v4H8z"/></svg>
-<p class="a t svc" style="--x:687;--y:62;--fs:13.5;--lh:18;" ><span data-w="46">Project</span><span data-w="58">direction</span></p>
+<svg class="a ico blue" style="--x:687;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M10 2h4l.500 3 2 1 3-1.500 2 3.500-2.500 2v2l2.500 2-2 3.500-3-1.500-2 1-.500 3h-4l-.500-3-2-1-3 1.500-2-3.500L5 13v-2L2.500 9l2-3.500 3 1.500 2-1z"/></svg>
+<p class="a t svc" style="--x:687;--y:62;--fs:13.5;--lh:18;" ><span data-x="52.7">{t["servicios.09"]}</span><span data-x="73.6">{t["servicios.10"]}</span></p>
 </li>
 <li>
-<svg class="a ico blue" style="--x:860;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7c0-4 7-4 7 0 4-1 7 2 5 5 3 3-1 8-5 6-1 4-8 3-7-1-5 1-6-6-2-7-2-2 0-4 2-3z"/></svg>
-<p class="a t svc" style="--x:860;--y:62;--fs:13.5;--lh:18;" ><span data-w="41">Digital</span><span data-w="97">transformation</span></p>
+<svg class="a ico blue" style="--x:860;--y:33;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 4h4v4l3 2-3 2v4h-4l-3 4-3-4H5v-4l-3-2 3-2V6h4z"/><circle cx="12" cy="12" r="3"/></svg>
+<p class="a t svc" style="--x:860;--y:62;--fs:13.5;--lh:18;" ><span data-x="67.1">{t["servicios.11"]}</span><span data-x="91.7">{t["servicios.12"]}</span></p>
 </li>
 <li>
-<svg class="a ico blue" style="--x:531;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M10 2h4l.500 3 2 1 3-1.500 2 3.500-2.500 2v2l2.500 2-2 3.500-3-1.500-2 1-.500 3h-4l-.500-3-2-1-3 1.500-2-3.500L5 13v-2L2.500 9l2-3.500 3 1.500 2-1z"/></svg>
-<p class="a t svc" style="--x:531;--y:160;--fs:13.5;--lh:18;" ><span data-w="53">Process</span><span data-w="74">automation</span></p>
+<svg class="a ico blue" style="--x:531;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7c0-4 7-4 7 0 4-1 7 2 5 5 3 3-1 8-5 6-1 4-8 3-7-1-5 1-6-6-2-7-2-2 0-4 2-3z"/></svg>
+<p class="a t svc" style="--x:531;--y:160;--fs:13.5;--lh:18;" ><span data-x="41.4">{t["servicios.13"]}</span><span data-x="96.8">{t["servicios.14"]}</span></p>
 </li>
 <li>
 <svg class="a ico blue" style="--x:687;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.500"/><circle cx="4.500" cy="10" r="2.200"/><circle cx="19.500" cy="10" r="2.200"/><path d="M7 20v-2c0-6 10-6 10 0v2zM1 19c0-4 2-5 5-4.500M23 19c0-4-2-5-5-4.500"/></svg>
-<p class="a t svc" style="--x:687;--y:160;--fs:13.5;--lh:18;" ><span data-w="101">Leadership and</span><span data-w="122">team management</span></p>
+<p class="a t svc" style="--x:687;--y:160;--fs:13.5;--lh:18;" ><span data-x="108.1">{t["servicios.15"]}</span><span data-x="113.3">{t["servicios.16"]}</span></p>
 </li>
 <li>
-<svg class="a ico blue" style="--x:860;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 4h4v4l3 2-3 2v4h-4l-3 4-3-4H5v-4l-3-2 3-2V6h4z"/><circle cx="12" cy="12" r="3"/></svg>
-<p class="a t svc" style="--x:860;--y:160;--fs:13.5;--lh:18;" ><span data-w="113">AI and innovation</span></p>
+<svg class="a ico blue" style="--x:860;--y:131;--w:23;--h:23;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20l5-7 3 2 4-6M15 9a3 3 0 1 0 0-.100M6 7a2.500 2.500 0 1 0 0-.100M17 13l4 3-2 4"/></svg>
+<p class="a t svc" style="--x:860;--y:160;--fs:13.5;--lh:18;" ><span data-x="59.0">{t["servicios.17"]}</span><span data-x="68.8">{t["servicios.18"]}</span></p>
 </li>
 </ul>
 <i class="a vline soft" style="--x:502;--y:30;--w:1;--h:163;"></i>
@@ -203,33 +140,63 @@ const schemaBreadcrumb = {
 <i class="a hline" style="--x:687;--y:122;--w:120;--h:1;"></i>
 <i class="a hline" style="--x:860;--y:122;--w:103;--h:1;"></i>
 </section>
+<section class="s au" id="automatizacion" style="--sh:420">
+<p class="a t kicker" style="--x:37;--y:38;--fs:12.5;--lh:16;" data-x="163.7">{t["automatizacion.01"]}</p>
+<i class="a rule" style="--x:212.7;--y:46;--w:31;--h:1.5;"></i>
+<h2 class="a t dk" style="--x:37;--y:62;--fs:27;--lh:32;" >{t["automatizacion.02"]}</h2>
+<article class="a acard" style="--x:37;--y:118;--w:462;--h:132;">
+<svg class="a ico blue" style="--x:22;--y:22;--w:30;--h:30;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>
+<h3 class="a t " style="--x:66;--y:24;--fs:14.5;--lh:18;" >{t["automatizacion.03"]}</h3>
+<p class="a t desc" style="--x:66;--y:50;--fs:12;--lh:18;" ><span>{t["automatizacion.04"]}</span><span>{t["automatizacion.05"]}</span></p>
+<a class="a t more" style="--x:66;--y:100;--fs:12;--lh:16;" href="/en/cases-projects/reporteria-pmo-automatica/"><span>{t["automatizacion.06"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+<article class="a acard" style="--x:525;--y:118;--w:462;--h:132;">
+<svg class="a ico blue" style="--x:22;--y:22;--w:30;--h:30;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4M4 4v4h4M4 13a8 8 0 0 0 14 4M20 20v-4h-4"/></svg>
+<h3 class="a t " style="--x:66;--y:24;--fs:14.5;--lh:18;" >{t["automatizacion.07"]}</h3>
+<p class="a t desc" style="--x:66;--y:50;--fs:12;--lh:18;" ><span>{t["automatizacion.08"]}</span><span>{t["automatizacion.09"]}</span></p>
+<a class="a t more" style="--x:66;--y:100;--fs:12;--lh:16;" href="/en/cases-projects/reunion-a-tarea/"><span>{t["automatizacion.10"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+<article class="a acard" style="--x:37;--y:266;--w:462;--h:132;">
+<svg class="a ico blue" style="--x:22;--y:22;--w:30;--h:30;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 .7c-1-.5-2-1.5-2.5-2.5l.7-1-1-2z"/></svg>
+<h3 class="a t " style="--x:66;--y:24;--fs:14.5;--lh:18;" >{t["automatizacion.11"]}</h3>
+<p class="a t desc" style="--x:66;--y:50;--fs:12;--lh:18;" ><span>{t["automatizacion.12"]}</span><span>{t["automatizacion.13"]}</span></p>
+<a class="a t more" style="--x:66;--y:100;--fs:12;--lh:16;" href="/en/cases-projects/plataforma-comercial-energia/"><span>{t["automatizacion.14"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+<article class="a acard" style="--x:525;--y:266;--w:462;--h:132;">
+<svg class="a ico blue" style="--x:22;--y:22;--w:30;--h:30;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 4h4v4l3 2-3 2v4h-4l-3 4-3-4H5v-4l-3-2 3-2V6h4z"/><circle cx="12" cy="12" r="3"/></svg>
+<h3 class="a t " style="--x:66;--y:24;--fs:14.5;--lh:18;" >{t["automatizacion.15"]}</h3>
+<p class="a t desc" style="--x:66;--y:50;--fs:12;--lh:18;" ><span>{t["automatizacion.16"]}</span><span>{t["automatizacion.17"]}</span></p>
+<a class="a t more" style="--x:66;--y:100;--fs:12;--lh:16;" href={site.bookingUrl} target="_blank" rel="noopener"><span>{t["automatizacion.18"]}</span> <svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+</article>
+</section>
 <section class="s cta" id="contacto" style="--sh:203">
-<img class="a city" style="--x:390;--y:0;--w:634;--h:203;" src="/assets/ciudad.jpg" alt="">
+<img class="a city" style="--x:390;--y:0;--w:634;--h:203;" src="/images/ciudad.jpg" alt="">
 <div class="a fade" style="--x:390;--y:0;--w:150;--h:203;"></div>
-<h2 class="a t " style="--x:43;--y:39;--fs:29;--lh:34;" data-w="146">Let's talk?</h2>
-<p class="a t " style="--x:43;--y:78;--fs:14;--lh:20;" data-w="311">I am available to boost your ideas and projects.</p>
-<a class="a btn pri" style="--x:44;--y:119;--w:156;--h:40;--fs:14;" href="#sobre-mi"><span data-fit>Executive profile</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
-<a class="a btn ghost" style="--x:224;--y:119;--w:136;--h:40;--fs:14;" href="#contacto"><span data-fit>Consulting</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<h2 class="a t " style="--x:43;--y:39;--fs:29;--lh:34;" data-x="174">{t["contacto.01"]}</h2>
+<p class="a t " style="--x:43;--y:78;--fs:14;--lh:20;" data-x="362">{t["contacto.02"]}</p>
+<a class="a btn pri" style="--x:44;--y:119;--w:174;--h:40;--fs:14;" href={site.cvRoutes.en.path} download><span data-fit>{t["contacto.03"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
+<a class="a btn ghost" style="--x:242;--y:119;--w:181;--h:40;--fs:14;" href={site.bookingUrl} target="_blank" rel="noopener"><span data-fit>{t["contacto.04"]}</span><svg class="arr" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg></a>
 </section>
 </main>
 <footer class="s foot" style="--sh:120">
 <svg class="a logo" style="--x:37;--y:35;--w:32;--h:30;" viewBox="0 0 36 34" aria-hidden="true"><path d="M2 3h24c6 0 9 3.500 9 8.500 0 4.500-3 7.500-7.500 8.300L35 32h-9l-7.500-12.500H8L14 14h12c2 0 3-1 3-2.500S28 9 26 9H8z M2 32l14-13 2 6-8 7z"/></svg>
-<p class="a t b" style="--x:92;--y:40;--fs:17;--lh:22;" data-w="91">Raúl Oidor</p>
-<nav aria-label="Pie de página">
-<a class="a t fl" style="--x:235;--y:43;--fs:10.5;--lh:16;" href="#inicio" data-w="29">Home</a>
-<a class="a t fl" style="--x:283;--y:43;--fs:10.5;--lh:16;" href="#proyectos" data-w="40">Projects</a>
-<a class="a t fl" style="--x:353;--y:43;--fs:10.5;--lh:16;" href="#servicios" data-w="43">Services</a>
-<a class="a t fl" style="--x:419;--y:43;--fs:10.5;--lh:16;" href="#sobre-mi" data-w="48">About me</a>
-<a class="a t fl" style="--x:483;--y:43;--fs:10.5;--lh:16;" href="#contacto" data-w="39">Contact</a>
-<a class="a t fl" style="--x:550;--y:43;--fs:10.5;--lh:16;" href="https://autoworkia.com" data-w="70">AutoWorkIA ↗</a>
+<p class="a t b" style="--x:92;--y:40;--fs:17;--lh:22;" data-x="91">{c["common.raul-oidor"]}</p>
+<nav aria-label={c["common.pie-de-pagina"]}>
+<a class="a t fl" style="--x:235;--y:43;--fs:10.5;--lh:16;" href="/en/" data-x="29.4">{c["common.inicio"]}</a>
+<a class="a t fl" style="--x:285.9;--y:43;--fs:10.5;--lh:16;" href="/en/cases-projects/" data-x="40.3">{c["common.proyectos"]}</a>
+<a class="a t fl" style="--x:347.7;--y:43;--fs:10.5;--lh:16;" href="/en/services/" data-x="43.1">{c["common.servicios"]}</a>
+<a class="a t fl" style="--x:412.3;--y:43;--fs:10.5;--lh:16;" href="/en/about-me/" data-x="29.6">{c["common.sobre-mi"]}</a>
+<a class="a t fl" style="--x:463.4;--y:43;--fs:10.5;--lh:16;" href="/en/contact/" data-x="39.0">{c["common.contacto"]}</a>
+<a class="a t fl" style="--x:523.9;--y:43;--fs:10.5;--lh:16;" href="https://autoworkia.com" data-x="69.7">{c["common.autoworkia"]}</a>
+<a class="a t fl" style="--x:615;--y:43;--fs:10.5;--lh:16;" href="/en/privacy-policy/" data-x="33">{c["common.privacidad"]}</a>
 </nav>
-<a class="a social" style="--x:691;--y:41;--w:22;--h:22;" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#0a1830">in</text></svg></a>
-<a class="a social" style="--x:724;--y:41;--w:22;--h:22;" href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><path d="M9 7l9 5-9 5z" fill="#0a1830"/></svg></a>
-<a class="a social" style="--x:760;--y:41;--w:22;--h:22;" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><rect x="5" y="5" width="14" height="14" rx="5" fill="none" stroke="#0a1830" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="#0a1830" stroke-width="2"/></svg></a>
+<a class="a social" style="--x:691;--y:41;--w:22;--h:22;" href={site.linkedInUrl} aria-label={c["common.linkedin"]}><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#c5cfdd"/><text x="12" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#0a1830">in</text></svg></a>
+
+
 <i class="a vline" style="--x:807;--y:34;--w:1;--h:33;"></i>
-<p class="a t copy" style="--x:832;--y:45;--fs:7;--lh:11;" data-w="128">© 2026 Raúl Oidor. All rights reserved.</p>
+<p class="a t copy" style="--x:832;--y:45;--fs:7;--lh:11;" data-x="155">{c["common.2026-raul-oidor-todos-los-de"]}</p>
 </footer>
 </div>
-<script src="/scripts/claude-home.js" is:inline></script>
-</body>
-</html>
+
+
+</Base>

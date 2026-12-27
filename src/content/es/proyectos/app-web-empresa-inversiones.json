@@ -1,0 +1,84 @@
+{
+ "slug": "app-web-empresa-inversiones",
+ "kicker": "Proyecto · Inversiones",
+ "title": [
+  "App móvil y sitio web para una",
+  "empresa de inversiones",
+  "."
+ ],
+ "lead": "Una aplicación móvil para iOS y Android y un sitio corporativo One Page responsive que fortalecen la presencia digital de la empresa.",
+ "stats": [
+  [
+   "Inversiones",
+   "Sector"
+  ],
+  [
+   "Director / Tech Manager",
+   "Mi rol"
+  ],
+  [
+   "iOS + Android",
+   "App móvil"
+  ],
+  [
+   "One Page",
+   "Sitio web"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Dar a conocer el portafolio y llegar a más usuarios",
+   "p": "La empresa quería fortalecer su presencia digital, mostrar su portafolio de servicios y facilitar el acceso a sus canales con una app móvil."
+  },
+  {
+   "k": "La solución",
+   "h": "App móvil y sitio corporativo",
+   "p": "Dirigí el desarrollo de ambas piezas:",
+   "list": [
+    "Aplicación móvil para iOS y Android, en Flutter.",
+    "Sitio corporativo One Page, responsive, con navegación por secciones.",
+    "Prototipos web y responsive.",
+    "Llamados a la acción para descargar la aplicación.",
+    "Identidad corporativa y empresas aliadas.",
+    "Pruebas de calidad (QA) y despliegue en el servidor definido."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección y coordinación",
+   "p": "Gestioné requerimientos y planificación, coordiné diseño y desarrollo, validé prototipos, di seguimiento a las pruebas de calidad y coordiné la puesta en producción."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Una app móvil disponible para iOS y Android.",
+    "Un sitio corporativo responsive que presenta los servicios.",
+    "Una estrategia clara para promover la descarga de la app."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Empresa de inversiones"
+  ],
+  [
+   "Rol",
+   "Director del proyecto / Tech Manager"
+  ],
+  [
+   "Tecnologías",
+   "Flutter · Programación web · Scrum"
+  ],
+  [
+   "Entregables",
+   "App móvil + sitio web"
+  ]
+ ],
+ "meta": [
+  "App móvil y sitio web para una empresa de inversiones | Raúl Oidor",
+  "App para iOS y Android y sitio One Page responsive para una empresa de inversiones, dirigidos por Raúl Oidor."
+ ]
+}

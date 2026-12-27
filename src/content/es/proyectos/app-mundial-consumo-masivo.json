@@ -1,0 +1,83 @@
+{
+ "slug": "app-mundial-consumo-masivo",
+ "kicker": "Proyecto · Consumo masivo",
+ "title": [
+  "App de pronósticos del Mundial para una",
+  "marca de consumo masivo",
+  "."
+ ],
+ "lead": "Una aplicación digital donde los usuarios registran sus pronósticos de los partidos e interactúan con la marca durante el Mundial de Fútbol.",
+ "stats": [
+  [
+   "Consumo masivo",
+   "Sector"
+  ],
+  [
+   "Director / Tech Manager",
+   "Mi rol"
+  ],
+  [
+   "Mundial de Fútbol",
+   "Campaña"
+  ],
+  [
+   "App digital",
+   "Formato"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Una campaña de marca con participación del público",
+   "p": "La marca quería un espacio digital de entretenimiento e interacción con motivo del Mundial de Fútbol."
+  },
+  {
+   "k": "La solución",
+   "h": "Una app de pronósticos",
+   "p": "Dirigí el desarrollo de la aplicación:",
+   "list": [
+    "Registro de pronósticos de los partidos del campeonato.",
+    "Gestión de la participación de los usuarios.",
+    "Experiencia digital orientada a la interacción con la marca.",
+    "Coordinación de requerimientos funcionales y técnicos.",
+    "Seguimiento del desarrollo, pruebas y puesta en funcionamiento."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección y coordinación",
+   "p": "Gestioné requerimientos, planifiqué, articulé las necesidades de la marca con el equipo de desarrollo y controlé los entregables y la calidad."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Una aplicación en producción durante el campeonato.",
+    "Los usuarios registraban sus pronósticos partido a partido.",
+    "Un canal de interacción de la marca con su público."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Marca de consumo masivo"
+  ],
+  [
+   "Rol",
+   "Director del proyecto / Tech Manager"
+  ],
+  [
+   "Tecnologías",
+   "Programación web · Diseño de app móvil · UX · Scrum"
+  ],
+  [
+   "Contexto",
+   "Mundial de Fútbol"
+  ]
+ ],
+ "meta": [
+  "App de pronósticos del Mundial para una marca de consumo masivo | Raúl Oidor",
+  "Aplicación de pronósticos del Mundial para una marca de consumo masivo, dirigida por Raúl Oidor."
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "siteName": "Raúl Oidor",
+  "baseUrl": "https://rmoidor.com",
+  "autoworkiaUrl": "https://autoworkia.com",
+  "contactEmail": "ozzymauricio75@gmail.com",
+  "linkedInUrl": "https://www.linkedin.com/in/rauloidor",
+  "whatsapp": null,
+  "formEnabled": false,
+  "privacyPolicyUrl": {
+    "es": "/es/politica-de-privacidad/",
+    "en": "/en/privacy-policy/"
+  },
+  "bookingUrl": "https://cal.com/raul-mauricio-oidor-lozano-hvuexq/30min",
+  "cvRoutes": {
+    "es": {
+      "path": "/cv/CV_es.pdf",
+      "version": "1.0",
+      "updatedAt": "2026-12-14"
+    },
+    "en": {
+      "path": "/cv/CV_en.pdf",
+      "version": "1.0",
+      "updatedAt": "2026-12-14"
+    }
+  },
+  "_nota": "baseUrl confirmado: https://rmoidor.com. autoworkiaUrl confirmado. formEndpoint: URL del webhook de n8n; mientras sea null el formulario no envía. formEnabled solo debe pasar a true con endpoint y política revisada.",
+  "formEndpoint": null
+}

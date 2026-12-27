@@ -1,11 +1,13 @@
 # SPEC.md — Sitio profesional Raúl Oidor
 
-**Versión:** 1.2  
-**Estado:** Base consolidada para alineación técnica; pendiente de aprobación final del plan de ejecución.  
+**Versión:** 1.3 (propuesta de actualización sobre 1.2)  
+**Estado:** Base consolidada; cambios de la v1.3 pendientes de aprobación del propietario.  
 **Proyecto:** Ecosistema digital – Raúl Oidor y AutoWorkIA  
 **Alcance de este documento:** Etapa 1 — sitio web de marca personal Raúl Oidor.
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito del producto
 
@@ -27,6 +29,15 @@ El sitio debe ofrecer dos rutas igualmente claras:
 “Conecto negocio, tecnología y personas para impulsar soluciones digitales, automatización y productividad.”
 
 El contenido debe mostrar capacidad para dirigir iniciativas y equipos, conectar objetivos de negocio con tecnología y mejorar procesos y resultados empresariales.
+
+### Objetivo dual y mensajes de entrada [v+]
+
+El propietario tiene dos objetivos simultáneos y de igual prioridad: **conseguir empleo de liderazgo tecnológico** y **conseguir clientes de automatización para AutoWorkIA**. Para servirlos sin confundirlos:
+
+- El kicker del Inicio es «PROJECT MANAGER · TECH MANAGER · AUTOMATIZACIÓN» (EN: «PROJECT MANAGER · TECH MANAGER · AUTOMATION»). No se usa como titular exclusivo (se respeta §1): el titular sigue siendo la propuesta de valor.
+- Llamados a la acción principales: **«Perfil ejecutivo»** (descarga del CV en el idioma activo) y **«Agenda un diagnóstico»** (lleva a Contacto o al enlace de agenda cuando exista). EN: «Executive profile» y «Book a diagnostic».
+- Credencial académica: **«Maestría en Gerencia de Proyectos (en curso)»** (EN: «Master's in Project Management (in progress)»). No se escribe «Máster» ni «Maestrando». No se declaran certificaciones.
+- **Sin sesgo regional:** no se escribe «Latinoamérica» ni «Latin America» en el contenido, salvo aprobación expresa.
 
 ### Roles profesionales de interés
 
@@ -70,7 +81,7 @@ En el sitio personal, AutoWorkIA aparecerá únicamente como referencia y enlace
 El sitio tendrá las siguientes secciones:
 
 1. **Inicio:** propuesta de valor, presentación breve y accesos diferenciados para oportunidades profesionales y consultoría.
-2. **Casos y proyectos:** casos destacados y otros proyectos que cuenten con información y evidencias suficientes.
+2. **Proyectos** (etiqueta visible; rutas aprobadas `casos-proyectos` / `cases-projects`): casos destacados y otros proyectos que cuenten con información y evidencias suficientes. Incluye página de detalle por proyecto. [v+]
 3. **Servicios:** servicios profesionales de consultoría y dirección tecnológica.
 4. **Sobre mí:** perfil, trayectoria, capacidades y experiencia profesional.
 5. **Contacto:** medios de contacto y formulario.
@@ -86,6 +97,8 @@ Elementos transversales:
 - Formulario de contacto en el idioma seleccionado.
 
 ### 5.1 Casos destacados
+
+**Regla de confidencialidad vigente [v+]:** en el sitio público **no se nombra a las empresas cliente ni se usan sus logos**; se describen por sector (por ejemplo «empresa de seguridad privada», «retail farmacéutico», «retail multisede»). Los nombres que aparecen abajo son referencia interna del propietario y **no se publican**. Los empleadores sí se nombran en el CV descargable.
 
 Los tres casos prioritarios son:
 
@@ -127,6 +140,8 @@ Los servicios se presentarán desde la experiencia de liderazgo y transformació
 - **RF-15:** Al cambiar de idioma, el sitio lleva al usuario a la sección equivalente cuando exista.
 - **RF-16:** El contenido, navegación, formulario, CV y metadatos están disponibles y correctamente identificados en ambos idiomas.
 - **RF-17:** El idioma predeterminado es español y las URLs permiten identificar claramente el idioma.
+- **RF-18 [v+]:** En pantallas de hasta 900 px, la navegación se presenta como menú hamburguesa accesible (teclado, `aria-expanded`, cierre con Esc, foco gestionado) en todas las páginas y ambos idiomas.
+- **RF-19 [v+]:** Las cifras y credenciales publicadas (años de experiencia, tamaño de equipos, rango de proyectos, colaboradores, tiendas, módulos, sectores, credencial académica) son **idénticas en todas las páginas** y en ambos idiomas, y provienen de una única fuente de datos.
 
 ## 7. Requisitos bilingües y de contenido
 
@@ -140,6 +155,7 @@ Los servicios se presentarán desde la experiencia de liderazgo y transformació
 - El contenido inglés debe conservar el sentido profesional del original, no ser una traducción literal deficiente.
 - El diseño debe contemplar diferencias de longitud entre textos en español e inglés.
 - La arquitectura de contenido debe evitar duplicar la lógica de presentación por idioma.
+- **[v+]** Todo texto visible de Inicio y de las demás vistas debe salir de los JSON por idioma; no se admiten textos incrustados en las plantillas.
 
 ## 8. Requisitos no funcionales
 
@@ -190,7 +206,7 @@ El stack debe ser apropiado para un sitio profesional de contenido, bilingüe, r
 ### 10.3 Restricciones
 
 - No introducir suscripciones, licencias o servicios pagos sin aprobación expresa.
-- No incorporar CMS, backend propio, CRM, autenticación ni panel administrativo para este MVP.
+- No incorporar CMS, backend propio, CRM, autenticación ni panel administrativo para este MVP. **[v+]** El propietario desea editar textos e imágenes sin intervención técnica: se registra como propuesta en ADR-11 (editor de contenido basado en Git), **no implementada y sujeta a aprobación**.
 - No construir una SPA pesada si una arquitectura estática satisface los requisitos.
 - No añadir dependencias innecesarias.
 - No incluir funcionalidades de AutoWorkIA dentro del sitio personal.
@@ -268,6 +284,15 @@ Reglas:
 - Cada entregable debe incluir evidencias verificables y someterse a aceptación.
 - ClickUp es el medio de seguimiento y control de tareas y aprobaciones.
 - No crear documentos redundantes: actualizar este SPEC cuando exista un cambio aprobado y mantener los detalles operativos en las tareas de ClickUp.
+
+---
+
+## 15. Historial de versiones
+
+| Versión | Fecha | Cambio |
+|---------|-------|--------|
+| 1.2 | — | Base consolidada. |
+| 1.3 (propuesta) | 2026-12-20 | Objetivo dual y CTAs; credencial; sin sesgo regional; confidencialidad de clientes; RF-18 y RF-19; contenido 100 % desde JSON; nota sobre edición sin código (ADR-11). |
 
 ---
 

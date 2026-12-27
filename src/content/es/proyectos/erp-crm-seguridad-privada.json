@@ -1,0 +1,116 @@
+{
+  "slug": "erp-crm-seguridad-privada",
+  "kicker": "Proyecto · Seguridad privada",
+  "title": [
+    "Plataforma ERP/CRM para una empresa de",
+    "seguridad privada",
+    "."
+  ],
+  "lead": "Digitalización, integración y optimización de los procesos comerciales, administrativos, financieros y operativos de una organización de cerca de 3.700 colaboradores.",
+  "stats": [
+    [
+      "Seguridad privada",
+      "Sector"
+    ],
+    [
+      "Director / Tech Manager",
+      "Mi rol"
+    ],
+    [
+      "≈3.700",
+      "Colaboradores (3.200 guardas)"
+    ],
+    [
+      "8 módulos",
+      "Alcance funcional"
+    ]
+  ],
+  "blocks": [
+    {
+      "k": "El reto",
+      "h": "Centralizar la gestión de toda la organización",
+      "p": "Una compañía de seguridad privada con cerca de 3.700 colaboradores, 3.200 de ellos guardas, necesitaba digitalizar, integrar y optimizar sus procesos comerciales, administrativos, financieros y operativos en una sola plataforma de gestión."
+    },
+    {
+      "k": "La solución",
+      "h": "Un ERP sobre SuiteCRM, en 8 módulos",
+      "p": "Dirigí la implementación de una solución ERP que centraliza la gestión de la organización. El alcance se organizó así:",
+      "mods": [
+        [
+          "Comercial",
+          "Clientes potenciales, contactos, clientes, cotizaciones e informes de servicio."
+        ],
+        [
+          "Gestión Humana",
+          "Personal, selección, contratación, nómina, vacaciones, evaluaciones, bienestar y procesos disciplinarios."
+        ],
+        [
+          "Suministros y recursos",
+          "Proveedores, productos, dotaciones, inventarios, órdenes de compra y de servicio."
+        ],
+        [
+          "Servicio al cliente",
+          "Solicitudes internas, encuestas, indicadores de satisfacción y seguimiento."
+        ],
+        [
+          "Administración del servicio",
+          "Localizaciones, puestos, consignas, inspecciones, requerimientos y visitas."
+        ],
+        [
+          "Control del servicio",
+          "Equipos, minutas, rutas, cobertura y seguimiento operativo."
+        ],
+        [
+          "Configuración y programación",
+          "Turnos, secuencias, programación de guardas, novedades y reemplazos."
+        ],
+        [
+          "Gestión comercial y financiera",
+          "Oportunidades, contratos, otrosí, financiación, cartera y servicios ocasionales."
+        ]
+      ]
+    },
+    {
+      "k": "Integraciones",
+      "h": "Nómina y contabilidad conectadas",
+      "p": "La plataforma intercambia información con los sistemas de nómina y contabilidad, para facilitar los procesos administrativos, financieros y de gestión humana."
+    },
+    {
+      "k": "Mi rol",
+      "h": "Dirección integral del proyecto",
+      "p": "Dirección y coordinación integral: articulé las áreas de negocio con los equipos tecnológicos y gestioné el alcance, la planificación y el seguimiento. Coordiné equipos multidisciplinarios y controlé la implementación de los módulos y las integraciones."
+    },
+    {
+      "k": "Resultados",
+      "h": "Qué quedó funcionando",
+      "list": [
+        "Una sola plataforma para la gestión comercial, de personal, de suministros y de la operación del servicio.",
+        "Programación de turnos, cobertura y reemplazos de guardas gestionados en el mismo sistema.",
+        "Información de nómina y contabilidad integrada con los procesos administrativos.",
+        "Mejora de hasta 30 % en eficiencia operativa en procesos críticos."
+      ]
+    }
+  ],
+  "aside": [
+    [
+      "Cliente",
+      "Empresa de seguridad privada"
+    ],
+    [
+      "Rol",
+      "Director del proyecto / Tech Manager"
+    ],
+    [
+      "Tecnologías",
+      "SuiteCRM · PHP · SQL Server · JavaScript"
+    ],
+    [
+      "Escala",
+      "≈3.700 colaboradores, 3.200 guardas"
+    ]
+  ],
+  "meta": [
+    "Plataforma ERP/CRM para una empresa de seguridad privada | Raúl Oidor",
+    "ERP/CRM sobre SuiteCRM en 8 módulos para una organización de cerca de 3.700 colaboradores, dirigido por Raúl Oidor."
+  ]
+}

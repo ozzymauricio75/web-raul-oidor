@@ -1,7 +1,7 @@
 # Descomposición ejecutable — Etapa 1 (MVP) — Sitio Profesional Raúl Oidor
 
 **Estado:** Aprobado  
-**Versión:** 1.0  
+**Versión:** 1.1 (propuesta de actualización; solo se añade CC-01, la línea base no cambia)  
 **Línea base de esfuerzo respetada (sin modificación):** 147 horas + 15 % de reserva (22,05 h) = 169,05 h total  
 **Presupuesto máximo:** COP $3.000.000 (objetivo $2.000.000–$3.000.000)  
 **Stack aprobado:** Astro (SSG), HTML semántico, CSS puro, JSON por idioma, hosting estático gratuito + CI/CD, sin CMS/backend/CRM/auth/panel administrativo, sin analítica
@@ -9,6 +9,8 @@
 Este documento descompone la implementación de la Etapa 1 (MVP) en actividades ejecutables por bloque B0–B6, conforme al Plan Técnico SDD (`docs/PLAN_TECNICO_SDD.md`). No duplica el contenido técnico de los documentos fuente; los referencia y organiza su implementación.
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 0. Nota sobre tareas de ClickUp
 
@@ -239,6 +241,26 @@ Estos no son actividades de implementación, pero condicionan el plan (PLAN §10
 - ✅ No se duplican tareas existentes (`86bd9azmg`, `86bd9azmh` se reutilizan como referencia/soporte).
 - ✅ B6.4 eliminada; sus 3 horas redistribuidas a B6.1, B6.2 y B6.3 (1 h cada una).
 - ✅ Conciliación con ClickUp mantenida como pendiente.
+
+---
+
+## Control de cambios CC-01 — alcance adicional propuesto [v+]
+
+**Estado:** propuesta; no aprobada. **La línea base (147 h + 22,05 h de reserva = 169,05 h; COP 3.000.000) no se modifica.** Las horas de cada punto quedan **«a estimar»** por el responsable técnico y se aprueban (o se rechazan) una a una por el propietario (SPEC §14).
+
+| # | Cambio propuesto | Bloque afectado | Horas |
+|---|------------------|-----------------|-------|
+| 1 | Vista de detalle de proyecto (`/es/casos-proyectos/[slug]`, `/en/cases-projects/[slug]`) | B2, B3 | a estimar |
+| 2 | Sección «Automatizaciones» (4 tarjetas iguales como estructura inicial) | B1, B2 | a estimar |
+| 3 | Menú hamburguesa accesible en todas las vistas (RF-18) | B2, B6 | a estimar |
+| 4 | Dos puntos de corte (900/640 px) y fotografía adaptable (ADR-12) | B2 | a estimar |
+| 5 | Refactor del Home actual a contenido 100 % JSON y layout en flujo (ADR-12) | B1, B2 | a estimar |
+| 6 | Sustitución de imágenes/alt de clientes por contenido sectorial (ADR-13) | B1 | a estimar |
+| 7 | Alojar la fuente Inter localmente | B2 | a estimar |
+| 8 | Pruebas P19–P24 | B6 | a estimar |
+| 9 | Editor de contenido Decap (ADR-11), solo si se aprueba | B5 | a estimar |
+
+Mientras CC-01 no se apruebe, la planificación vigente permanece sin cambios.
 
 ---
 

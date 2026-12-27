@@ -155,6 +155,16 @@ Si hay solapamientos, ajustar márgenes/padding o reordenar elementos en el HTML
 - **"A form field element should have an id or name attribute"**: No hay formularios en el home (ni en `src/` ni en `dist/`). Este error no proviene de nuestro código. Puede venir de una extensión del navegador, de una herramienta de auditoría (Lighthouse/axe) o de una página diferente.
 - **"Content Security Policy of your site blocks the use of eval in JavaScript"**: No hay `eval()` en ningún archivo JS del proyecto, ni configuración CSP previa. Se agregó una meta etiqueta CSP en ambas páginas para permitir scripts del mismo origen y estilos inline (necesarios para el diseño). Si el error persiste, puede venir de una extensión del navegador o del entorno de hosting.
 
+## 9b. Actualización propuesta (2026-12-20) [v+]
+
+> Propuesta pendiente de aprobación; ver SISTEMA_DISENO v1.2 y ADR-12.
+
+- Estado real: el Home ya tiene botón hamburguesa (`.mobile-menu-btn`) en `claude-home.js`; falta verificar los criterios de accesibilidad de SISTEMA_DISENO §9.1 (foco, Esc, scrim, `aria-controls`, scroll bloqueado) y extenderlo a las vistas internas.
+- Puntos de corte: pasar de uno (700 px) a dos (900/640 px).
+- Fotografía en tablet y móvil: máscara en los cuatro bordes, rostro visible; ajustar `object-position`.
+- Iconos de la sección de automatización: 28 px en ≤900 px.
+- Criterio de aceptación adicional: sin desbordes horizontales a 360, 390, 430, 600, 768, 820, 900, 901, 1024 y 1280 px (prueba P20).
+
 ## 10. Notas generales
 
 - El archivo `src/styles/home.css` y `src/layouts/BaseLayout.astro` usan un sistema de CSS distinto (media queries en `home.css`) pero **no se aplican al home** actual; el home usa `public/styles/claude-home.css`. No tocar `home.css` ni `BaseLayout.astro` salvo que se decida migrar el home a ese sistema en el futuro.

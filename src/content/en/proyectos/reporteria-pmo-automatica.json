@@ -1,0 +1,82 @@
+{
+ "slug": "reporteria-pmo-automatica",
+ "kicker": "Project · PMO automation",
+ "title": [
+  "Automatic PMO reporting",
+  "for project teams",
+  ""
+ ],
+ "lead": "An n8n workflow that reads ClickUp reports, updates the tracking and keeps a dashboard always current, with no manual reporting.",
+ "stats": [
+  [
+   "Project management (PMO)",
+   "Industry"
+  ],
+  [
+   "Design and build",
+   "My role"
+  ],
+  [
+   "n8n + AI",
+   "Automation"
+  ],
+  [
+   "Delivered",
+   "To a real client"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Stop building reports by hand",
+   "p": "Weekly project tracking consumed hours of the project office: reading reports, copying them into a sheet and rebuilding the dashboard for management."
+  },
+  {
+   "k": "The solution",
+   "h": "A workflow that connects the tools already in use",
+   "p": "I designed an n8n automation that connects ClickUp, Google Sheets and Looker Studio:",
+   "list": [
+    "Reads the weekly ClickUp reports.",
+    "Automatically updates the tracking in Google Sheets, with AI (Gemini) support to summarize.",
+    "Looker Studio dashboard fed by the same sheet.",
+    "Alerts and decisions through Telegram."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "From diagnosis to go-live",
+   "p": "I mapped the current process, defined what data the tracking should hold, built and tested the workflow and delivered it working, with documentation for whoever runs it."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "Tracking updates every week without building the report manually.",
+    "A single, always up-to-date dashboard for decision makers.",
+    "Less repetitive work for the project team."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Project team (real client)"
+  ],
+  [
+   "Role",
+   "Automation design and build"
+  ],
+  [
+   "Tools",
+   "n8n · ClickUp · Google Sheets · Looker Studio · Gemini · Telegram"
+  ],
+  [
+   "Type",
+   "Process automation"
+  ]
+ ],
+ "meta": [
+  "Automatic PMO reporting with n8n | Raúl Oidor",
+  "n8n automation that reads ClickUp, updates Google Sheets and feeds a Looker Studio dashboard."
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "slug": "reunion-a-tarea",
+ "kicker": "Project · Productivity automation",
+ "title": [
+  "From meeting to task,",
+  "no copy and paste",
+  "."
+ ],
+ "lead": "Every new meeting in Google Calendar becomes a ClickUp task. You choose the list through Telegram and everything is logged.",
+ "stats": [
+  [
+   "Productivity",
+   "Industry"
+  ],
+  [
+   "Design and build",
+   "My role"
+  ],
+  [
+   "n8n + Telegram",
+   "Automation"
+  ],
+  [
+   "No duplicates",
+   "Logging"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Meetings generate tasks that get forgotten",
+   "p": "After every meeting someone had to manually create the ClickUp task, pick the list and log it. It was done late or not at all."
+  },
+  {
+   "k": "The solution",
+   "h": "A workflow with a human decision in the middle",
+   "p": "n8n automation across Google Calendar, Telegram, ClickUp and Google Sheets:",
+   "list": [
+    "Detects each new meeting in Google Calendar.",
+    "Asks on Telegram which ClickUp list the task should go to.",
+    "Creates the task with the meeting data.",
+    "Logs the action in Google Sheets and avoids duplicates."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Design and build",
+   "p": "I defined the flow, the Telegram decision logic and the duplicate control, and tested it with real meetings before putting it into operation."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "Meetings become tasks in seconds, with a single reply.",
+    "An orderly log of what was created, with no duplicates.",
+    "Fewer forgotten tasks after meetings."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Type",
+   "Personal / team automation"
+  ],
+  [
+   "Role",
+   "Design and build"
+  ],
+  [
+   "Tools",
+   "n8n · Google Calendar · Telegram · ClickUp · Google Sheets"
+  ],
+  [
+   "Approach",
+   "Human decision + automation"
+  ]
+ ],
+ "meta": [
+  "From meeting to task with n8n | Raúl Oidor",
+  "n8n automation that turns Google Calendar meetings into ClickUp tasks with a Telegram decision."
+ ]
+}

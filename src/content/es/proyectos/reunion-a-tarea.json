@@ -1,0 +1,82 @@
+{
+ "slug": "reunion-a-tarea",
+ "kicker": "Proyecto · Automatización de productividad",
+ "title": [
+  "De reunión a tarea,",
+  "sin copiar y pegar",
+  "."
+ ],
+ "lead": "Cada reunión nueva en Google Calendar se convierte en una tarea de ClickUp. Eliges la lista por Telegram y todo queda registrado.",
+ "stats": [
+  [
+   "Productividad",
+   "Sector"
+  ],
+  [
+   "Diseño y construcción",
+   "Mi rol"
+  ],
+  [
+   "n8n + Telegram",
+   "Automatización"
+  ],
+  [
+   "Sin duplicados",
+   "Registro"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Las reuniones generan tareas que se olvidan",
+   "p": "Después de cada reunión, alguien debía crear manualmente la tarea en ClickUp, elegir la lista y registrarla. Se hacía tarde o no se hacía."
+  },
+  {
+   "k": "La solución",
+   "h": "Un flujo con decisión humana en el medio",
+   "p": "Automatización en n8n entre Google Calendar, Telegram, ClickUp y Google Sheets:",
+   "list": [
+    "Detecta cada reunión nueva en Google Calendar.",
+    "Pregunta por Telegram en qué lista de ClickUp debe crearse la tarea.",
+    "Crea la tarea con los datos de la reunión.",
+    "Registra la acción en Google Sheets y evita duplicados."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Diseño y construcción",
+   "p": "Definí el flujo, la lógica de decisión por Telegram y el control de duplicados, y lo probé con reuniones reales antes de dejarlo en operación."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Las reuniones se convierten en tareas en segundos, con una sola respuesta.",
+    "Registro ordenado de lo que se creó, sin duplicados.",
+    "Menos tareas olvidadas después de las reuniones."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Tipo",
+   "Automatización personal / de equipo"
+  ],
+  [
+   "Rol",
+   "Diseño y construcción"
+  ],
+  [
+   "Herramientas",
+   "n8n · Google Calendar · Telegram · ClickUp · Google Sheets"
+  ],
+  [
+   "Enfoque",
+   "Decisión humana + automatización"
+  ]
+ ],
+ "meta": [
+  "De reunión a tarea con n8n | Raúl Oidor",
+  "Automatización con n8n que convierte reuniones de Google Calendar en tareas de ClickUp con decisión por Telegram."
+ ]
+}

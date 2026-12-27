@@ -1,0 +1,84 @@
+{
+ "slug": "ecommerce-cadena-droguerias",
+ "kicker": "Proyecto · Retail farmacéutico",
+ "title": [
+  "E-commerce y app móvil para una",
+  "cadena de droguerías",
+  "."
+ ],
+ "lead": "Implementación de una plataforma de comercio electrónico en VTEX IO y una app móvil en React Native para fortalecer el canal de ventas digital.",
+ "stats": [
+  [
+   "Retail farmacéutico",
+   "Sector"
+  ],
+  [
+   "Director / Tech Manager",
+   "Mi rol"
+  ],
+  [
+   "VTEX IO",
+   "Plataforma"
+  ],
+  [
+   "Web + app",
+   "Canales"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Habilitar la venta en línea de productos farmacéuticos y de consumo",
+   "p": "La cadena necesitaba fortalecer su canal digital y ofrecer una experiencia de compra en línea que conectara con la operación del negocio."
+  },
+  {
+   "k": "La solución",
+   "h": "Plataforma VTEX IO y app en React Native",
+   "p": "Dirigí la implementación y articulé los requerimientos del negocio con la tecnología necesaria:",
+   "list": [
+    "Implementación y configuración de la plataforma VTEX IO.",
+    "Experiencia de compra digital, navegación, búsqueda y selección de productos.",
+    "Catálogo de productos y estructura comercial.",
+    "Flujo de compra y proceso de checkout.",
+    "Integración de productos, inventario y pedidos con la plataforma de operación del cliente.",
+    "Aplicación móvil en React Native."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección y coordinación",
+   "p": "Gestioné alcance y planificación, coordiné equipos de desarrollo y las demás áreas involucradas, di seguimiento a entregables y requerimientos y alineé la solución con los objetivos del negocio, trabajando con Scrum."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Un canal de venta en línea para productos farmacéuticos y de consumo, en web y app móvil.",
+    "Catálogo, inventario y pedidos conectados con la operación.",
+    "Una experiencia de compra completa, de la búsqueda al checkout."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Cadena de droguerías"
+  ],
+  [
+   "Rol",
+   "Director del proyecto / Tech Manager"
+  ],
+  [
+   "Tecnologías",
+   "VTEX IO · React Native · Scrum"
+  ],
+  [
+   "Canales",
+   "Sitio web y app móvil"
+  ]
+ ],
+ "meta": [
+  "E-commerce y app para una cadena de droguerías | Raúl Oidor",
+  "Plataforma de e-commerce en VTEX IO y app en React Native para una cadena de droguerías, dirigida por Raúl Oidor."
+ ]
+}

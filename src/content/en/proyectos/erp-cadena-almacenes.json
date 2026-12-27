@@ -1,0 +1,83 @@
+{
+ "slug": "erp-cadena-almacenes",
+ "kicker": "Project · Apparel retail",
+ "title": [
+  "Custom ERP for a chain of",
+  "40 points of sale",
+  "."
+ ],
+ "lead": "A custom-built ERP system that centralizes purchasing, inventory and retail sales for an apparel store chain.",
+ "stats": [
+  [
+   "Apparel retail",
+   "Industry"
+  ],
+  [
+   "Director / Development lead",
+   "My role"
+  ],
+  [
+   "40",
+   "Points of sale"
+  ],
+  [
+   "PHP · MySQL",
+   "Technology"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Controlling the operation of many points of sale",
+   "p": "The chain needed to centralize and control its main commercial and operational processes across 40 points of sale, with a single source of information."
+  },
+  {
+   "k": "The solution",
+   "h": "A custom, multi-site ERP",
+   "p": "I led the implementation of a custom ERP built with PHP, MySQL and JavaScript:",
+   "list": [
+    "Purchasing management: merchandise acquisition.",
+    "Inventory management: stock, movements and availability.",
+    "Retail sales management at each point of sale.",
+    "Multi-site operation: information and operations of the 40 points of sale.",
+    "Centralization of commercial and inventory information."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction, development and coordination",
+   "p": "I led the implementation, gathered requirements, defined functionality, coordinated development and took part as a developer, aligning business processes with the solution."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "Purchasing, inventory and sales for all 40 points of sale on one platform.",
+    "Centralized control of stock and merchandise movements.",
+    "Unified information to manage the whole chain."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Apparel store chain"
+  ],
+  [
+   "Role",
+   "Director / Development lead / Developer"
+  ],
+  [
+   "Technologies",
+   "PHP · MySQL · JavaScript · Scrum"
+  ],
+  [
+   "Scale",
+   "40 points of sale"
+  ]
+ ],
+ "meta": [
+  "Custom ERP for a 40-point-of-sale chain | Raúl Oidor",
+  "Custom ERP that centralizes purchasing, inventory and sales for 40 points of sale, led by Raúl Oidor."
+ ]
+}

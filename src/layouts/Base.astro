@@ -1,0 +1,51 @@
+---
+import site from '../data/site.json';
+import routes from '../data/routes.json';
+const { lang, pageId, title, description, variant, path, altPath } = Astro.props;
+import esC from '../content/es/contact.json';
+import enC from '../content/en/contact.json';
+const T: any = (lang === 'es' ? esC : enC).text;
+const msgs = { ok: T['form.ok'], err_required: T['form.err_required'], err_consent: T['form.err_consent'], err_fast: T['form.err_fast'], err_rate: T['form.err_rate'], err_disabled: T['form.err_disabled'], err_send: T['form.err_send'], hint_incomplete: T['form.hint_incomplete'] };
+const other = lang === 'es' ? 'en' : 'es';
+const R = routes.routes;
+const canonical = site.baseUrl + (path ?? R[lang][pageId]);
+const alt = site.baseUrl + (altPath ?? R[other][pageId]);
+const jsonld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    pageId === 'home' ? {
+      '@type': 'Person', name: 'Raúl Oidor',
+      jobTitle: lang === 'es' ? 'Project Manager y Tech Manager' : 'Project Manager and Tech Manager',
+      url: site.baseUrl + R[lang].home,
+      knowsAbout: ['Project Management', 'Automation', 'n8n', 'AI'],
+      sameAs: [site.linkedInUrl].filter(Boolean)
+    } : null,
+    { '@type': 'WebPage', name: title, description, url: canonical, inLanguage: lang }
+  ].filter(Boolean)
+};
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="theme-color" content="#0a1830">
+<link rel="canonical" href={canonical}>
+<link rel="alternate" hreflang={lang} href={canonical}>
+<link rel="alternate" hreflang={other} href={alt}>
+<link rel="alternate" hreflang="x-default" href={lang === 'es' ? canonical : alt}>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles/fonts.css">
+<link rel="stylesheet" href={variant === 'home' ? '/styles/home.css' : '/styles/inner.css'}>
+<script is:inline>(function(){var f=function(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty("--u",(w<=900?1:Math.min(w,1440)/1024)+"px")};f();addEventListener("resize",f)})()</script>
+<script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
+</head>
+<body data-form-enabled={String(site.formEnabled)} data-form-endpoint={site.formEndpoint ?? ""} data-lang={lang}>
+<slot />
+<script is:inline src={variant === 'home' ? '/scripts/home.js' : '/scripts/menu.js'} defer></script>
+{pageId === 'contact' && <script is:inline set:html={'window.__FORM_MSG='+JSON.stringify(msgs)}></script>}
+{pageId === 'contact' && <script is:inline src="/scripts/form.js" defer></script>}
+</body>
+</html>

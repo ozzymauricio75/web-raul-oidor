@@ -1,0 +1,38 @@
+{
+ "routes": {
+  "es": {
+   "home": "/es/",
+   "projects": "/es/casos-proyectos/",
+   "services": "/es/servicios/",
+   "about": "/es/sobre-mi/",
+   "contact": "/es/contacto/",
+   "privacy": "/es/politica-de-privacidad/"
+  },
+  "en": {
+   "home": "/en/",
+   "projects": "/en/cases-projects/",
+   "services": "/en/services/",
+   "about": "/en/about-me/",
+   "contact": "/en/contact/",
+   "privacy": "/en/privacy-policy/"
+  }
+ },
+ "files": {
+  "es": {
+   "home": "es/index.astro",
+   "projects": "es/casos-proyectos/index.astro",
+   "services": "es/servicios.astro",
+   "about": "es/sobre-mi.astro",
+   "contact": "es/contacto.astro",
+   "privacy": "es/politica-de-privacidad.astro"
+  },
+  "en": {
+   "home": "en/index.astro",
+   "projects": "en/cases-projects/index.astro",
+   "services": "en/services.astro",
+   "about": "en/about-me.astro",
+   "contact": "en/contact.astro",
+   "privacy": "en/privacy-policy.astro"
+  }
+ }
+}

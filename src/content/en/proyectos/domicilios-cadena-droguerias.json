@@ -1,0 +1,82 @@
+{
+ "slug": "domicilios-cadena-droguerias",
+ "kicker": "Project · Pharma retail",
+ "title": [
+  "Home-delivery platform for a",
+  "drugstore chain",
+  "."
+ ],
+ "lead": "A digital channel to browse drugstore products and request home delivery, with a smooth shopping experience.",
+ "stats": [
+  [
+   "Pharma retail",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "Angular",
+   "Technology"
+  ],
+  [
+   "Home delivery",
+   "Channel"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Make products easy to get from home",
+   "p": "The chain wanted to improve the shopping experience and strengthen its home service and sales channel with a digital solution."
+  },
+  {
+   "k": "The solution",
+   "h": "A web delivery platform",
+   "p": "I led the development and implementation of the platform:",
+   "list": [
+    "Web platform built with Angular.",
+    "Interface to browse and select products.",
+    "Order request flow for customers.",
+    "Home-delivery request experience."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I managed requirements, planned and followed up development, coordinated the technical team and controlled deliverables, aligning the solution with business needs, using Scrum."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "A digital channel to order products for home delivery.",
+    "Customers browse, select and request without calling.",
+    "Stronger technology support for the home-sales channel."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Drugstore chain"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "Angular · Web development · Scrum"
+  ],
+  [
+   "Channel",
+   "Home delivery"
+  ]
+ ],
+ "meta": [
+  "Home-delivery platform for a drugstore chain | Raúl Oidor",
+  "Angular web platform to order drugstore products for home delivery, led by Raúl Oidor."
+ ]
+}

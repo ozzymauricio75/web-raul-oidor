@@ -1,0 +1,83 @@
+{
+ "slug": "plataforma-operativa-litografia",
+ "kicker": "Proyecto · Sector litográfico",
+ "title": [
+  "Plataforma operativa para una empresa del",
+  "sector litográfico",
+  "."
+ ],
+ "lead": "Inventarios, órdenes de servicio, remisiones y cartera de clientes en una sola plataforma a la medida.",
+ "stats": [
+  [
+   "Sector litográfico",
+   "Sector"
+  ],
+  [
+   "Director / Tech Manager",
+   "Mi rol"
+  ],
+  [
+   "4 frentes",
+   "Inventarios, órdenes, remisiones, cartera"
+  ],
+  [
+   "PHP · MySQL",
+   "Tecnología"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Procesos operativos y administrativos separados",
+   "p": "La empresa necesitaba centralizar y controlar sus procesos operativos, comerciales y administrativos: de la solicitud del servicio hasta la entrega y el cobro."
+  },
+  {
+   "k": "La solución",
+   "h": "Una plataforma a la medida",
+   "p": "Dirigí el desarrollo e implementación de una plataforma con PHP, MySQL y JavaScript:",
+   "list": [
+    "Gestión de inventarios: productos, existencias y movimientos.",
+    "Órdenes de servicio: creación, administración y seguimiento.",
+    "Remisiones: documentos que respaldan las entregas, con referencias y cantidades.",
+    "Gestión de cartera: cuentas por cobrar y obligaciones pendientes.",
+    "Gestión de clientes y su relación con servicios y operaciones."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección y coordinación",
+   "p": "Levanté los requerimientos, definí las funcionalidades, coordiné el desarrollo y controlé los entregables, articulando los procesos del negocio con la solución."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Inventarios, servicios, entregas y cartera conectados en una misma plataforma.",
+    "Seguimiento del ciclo completo, de la orden al cobro.",
+    "Control de lo que se entrega y de lo que cada cliente debe."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Empresa del sector litográfico"
+  ],
+  [
+   "Rol",
+   "Director del proyecto / Tech Manager"
+  ],
+  [
+   "Tecnologías",
+   "PHP · MySQL · JavaScript · Scrum"
+  ],
+  [
+   "Módulos",
+   "Inventarios · Órdenes · Remisiones · Cartera"
+  ]
+ ],
+ "meta": [
+  "Plataforma operativa para una empresa litográfica | Raúl Oidor",
+  "Plataforma a la medida de inventarios, órdenes de servicio, remisiones y cartera para el sector litográfico."
+ ]
+}
