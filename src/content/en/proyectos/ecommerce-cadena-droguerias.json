@@ -1,0 +1,84 @@
+{
+ "slug": "ecommerce-cadena-droguerias",
+ "kicker": "Project · Pharma retail",
+ "title": [
+  "E-commerce and mobile app for a",
+  "drugstore chain",
+  "."
+ ],
+ "lead": "Implementation of an e-commerce platform on VTEX IO and a React Native mobile app to strengthen the digital sales channel.",
+ "stats": [
+  [
+   "Pharma retail",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "VTEX IO",
+   "Platform"
+  ],
+  [
+   "Web + app",
+   "Channels"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Enable online sales of pharmaceutical and consumer products",
+   "p": "The chain needed to strengthen its digital channel and offer an online shopping experience connected to the operation of the business."
+  },
+  {
+   "k": "The solution",
+   "h": "VTEX IO platform and React Native app",
+   "p": "I led the implementation and aligned business requirements with the technology needed:",
+   "list": [
+    "Implementation and configuration of the VTEX IO platform.",
+    "Digital shopping experience, navigation, search and product selection.",
+    "Product catalog and commercial structure.",
+    "Purchase flow and checkout process.",
+    "Integration of products, inventory and orders with the client's operations platform.",
+    "Mobile application in React Native."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I managed scope and planning, coordinated development teams and the other areas involved, followed up deliverables and requirements and aligned the solution with business goals, working with Scrum."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "An online sales channel for pharmaceutical and consumer products, on web and mobile app.",
+    "Catalog, inventory and orders connected to the operation.",
+    "A complete shopping experience, from search to checkout."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Drugstore chain"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "VTEX IO · React Native · Scrum"
+  ],
+  [
+   "Channels",
+   "Website and mobile app"
+  ]
+ ],
+ "meta": [
+  "E-commerce and app for a drugstore chain | Raúl Oidor",
+  "E-commerce platform on VTEX IO and React Native app for a drugstore chain, led by Raúl Oidor."
+ ]
+}

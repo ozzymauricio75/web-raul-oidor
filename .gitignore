@@ -31,6 +31,4 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# Assets pendientes de incorporar (no se versionan placeholders binarios)
-assets/images/profile/*.{jpg,jpeg,png,webp}
-assets/cv/*.pdf
+# Nota: el CV (public/cv/*.pdf) y las imágenes de public/images SÍ se versionan para que se desplieguen.

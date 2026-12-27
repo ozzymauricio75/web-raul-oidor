@@ -1,0 +1,116 @@
+{
+  "slug": "erp-crm-seguridad-privada",
+  "kicker": "Project · Private security",
+  "title": [
+    "ERP/CRM platform for a",
+    "private security company",
+    "."
+  ],
+  "lead": "Digitization, integration and optimization of the commercial, administrative, financial and operational processes of an organization of nearly 3,700 employees.",
+  "stats": [
+    [
+      "Private security",
+      "Industry"
+    ],
+    [
+      "Director / Tech Manager",
+      "My role"
+    ],
+    [
+      "≈3,700",
+      "Employees (3,200 guards)"
+    ],
+    [
+      "8 modules",
+      "Functional scope"
+    ]
+  ],
+  "blocks": [
+    {
+      "k": "The challenge",
+      "h": "Centralize the management of the whole organization",
+      "p": "A private security company with nearly 3,700 employees, 3,200 of them guards, needed to digitize, integrate and optimize its commercial, administrative, financial and operational processes on a single management platform."
+    },
+    {
+      "k": "The solution",
+      "h": "An ERP on SuiteCRM, in 8 modules",
+      "p": "I led the implementation of an ERP solution that centralizes the organization's management. The scope was organized as follows:",
+      "mods": [
+        [
+          "Sales",
+          "Leads, contacts, customers, quotes and service reports."
+        ],
+        [
+          "Human Resources",
+          "Staff, recruitment, hiring, payroll, vacations, evaluations, wellbeing and disciplinary processes."
+        ],
+        [
+          "Supplies and resources",
+          "Suppliers, products, uniforms and equipment, inventory, purchase and service orders."
+        ],
+        [
+          "Customer service",
+          "Internal requests, surveys, satisfaction indicators and follow-up."
+        ],
+        [
+          "Service administration",
+          "Locations, posts, instructions, inspections, requirements and visits."
+        ],
+        [
+          "Service control",
+          "Equipment, logbooks, routes, coverage and operational follow-up."
+        ],
+        [
+          "Setup and scheduling",
+          "Shifts, sequences, guard scheduling, incidents and replacements."
+        ],
+        [
+          "Commercial and financial management",
+          "Opportunities, contracts, amendments, financing, receivables and occasional services."
+        ]
+      ]
+    },
+    {
+      "k": "Integrations",
+      "h": "Payroll and accounting connected",
+      "p": "The platform exchanges information with the payroll and accounting systems, to streamline administrative, financial and human resources processes."
+    },
+    {
+      "k": "My role",
+      "h": "End-to-end project leadership",
+      "p": "End-to-end direction and coordination: I aligned business areas with technology teams and managed scope, planning and follow-up. I coordinated multidisciplinary teams and controlled the implementation of the modules and integrations."
+    },
+    {
+      "k": "Results",
+      "h": "What ended up working",
+      "list": [
+        "A single platform for commercial, personnel, supplies and service operations management.",
+        "Shift scheduling, coverage and guard replacements managed in the same system.",
+        "Payroll and accounting information integrated with administrative processes.",
+        "Efficiency gains of up to 30% in critical operations."
+      ]
+    }
+  ],
+  "aside": [
+    [
+      "Client",
+      "Private security company"
+    ],
+    [
+      "Role",
+      "Project Director / Tech Manager"
+    ],
+    [
+      "Technologies",
+      "SuiteCRM · PHP · SQL Server · JavaScript"
+    ],
+    [
+      "Scale",
+      "≈3,700 employees, 3,200 guards"
+    ]
+  ],
+  "meta": [
+    "ERP/CRM platform for a private security company | Raúl Oidor",
+    "ERP/CRM on SuiteCRM in 8 modules for an organization of nearly 3,700 employees, led by Raúl Oidor."
+  ]
+}

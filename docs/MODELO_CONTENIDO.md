@@ -2,12 +2,14 @@
 
 Sitio Profesional Raúl Oidor — Etapa 1 (MVP)
 ClickUp: 86bd9azmh
-Versión: 1.1 (aprobada técnicamente)
-Estado: Pendiente de guardar y revisión final por el propietario
+Versión: 1.2 (propuesta de actualización sobre 1.1)
+Estado: v1.1 aprobada técnicamente; adiciones de la v1.2 pendientes de aprobación
 Stack: Astro, HTML semántico, CSS puro (sin CMS, sin backend, sin dependencias nuevas)
 Modo: Plan — sin escritura de código, sin instalación de dependencias, sin modificación de otros documentos
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Objetivo
 
@@ -176,14 +178,14 @@ No es una entidad de contenido independiente. Se trata de dos recursos binarios 
 
 | Recurso | Ruta sugerida | Obligatorio | Metadatos en siteConfig.cvRoutes |
 |---------|---------------|-------------|----------------------------------|
-| CV en español | assets/cv/CV_es.pdf | Sí | { path, version, updatedAt } |
-| CV en inglés | assets/cv/CV_en.pdf | Sí | { path, version, updatedAt } |
+| CV en español | public/cv/CV_es.pdf | Sí | { path, version, updatedAt } |
+| CV en inglés | public/cv/CV_en.pdf | Sí | { path, version, updatedAt } |
 
 Ejemplo de metadatos (placeholders hasta definir versión real):
 ```json
 "cvRoutes": {
-  "es": { "path": "/assets/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
-  "en": { "path": "/assets/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
+  "es": { "path": "/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
+  "en": { "path": "/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
 }
 ```
 El enlace de descarga desde sobreMi.cvLink debe apuntar a la ruta del mismo idioma.
@@ -239,7 +241,7 @@ Lista de ítems por idioma. Seis secciones aprobadas en el sitemap; el CV no es 
 
 Ítems aprobados (por idioma):
 1. Inicio → /es/ o /en/
-2. Casos y proyectos → /es/casos-proyectos o /en/cases-projects
+2. Proyectos (etiqueta; en EN «Projects») → /es/casos-proyectos o /en/cases-projects
 3. Servicios → /es/servicios o /en/services
 4. Sobre mí → /es/sobre-mi o /en/about-me
 5. Contacto → /es/contacto o /en/contact
@@ -253,6 +255,53 @@ Lista de ítems por idioma. Seis secciones aprobadas en el sitemap; el CV no es 
 | copyright | string | Sí | Ej. "© [Año] Raúl Oidor". |
 | privacyPolicyUrl | string (URL) \| null | Sí | Coincide con siteConfig.privacyPolicyUrl; puede ser null hasta aprobación. |
 | socialLinks | objeto | No | LinkedIn (referencia a siteConfig.linkedInUrl), etc. |
+
+#### 3.2.12 Campos y entidades añadidos en v1.2 [v+]
+
+**siteConfig (campos nuevos)**
+
+| Campo | Tipo | Obligatorio | Notas |
+|-------|------|-------------|-------|
+| cifras | objeto | Sí | **Única fuente** de datos numéricos publicados: `aniosExperiencia` ("+10"), `personasEquipos` ("+20"), `valorProyectos` ("USD 200K – 1M"), `colaboradores` ("3.700"), `tiendas` ("40"), `modulos` (8), `sectores` (10). Las páginas las referencian; no se reescriben a mano (RF-19). |
+| credencial | string | Sí | «Maestría en Gerencia de Proyectos (en curso)» / EN «Master's in Project Management (in progress)». |
+| bookingUrl | string (URL) \| null | No | Agenda de diagnóstico. Si es null, «Agenda un diagnóstico» enlaza a Contacto. |
+| whatsapp | string \| null | No | **null hasta aprobación expresa** (no se publican teléfonos sin aprobación; F1_SEGURIDAD §4). |
+| formEnabled | boolean | Sí | `false` mientras no existan política, proveedor y aprobación (§3.2.8). |
+
+**home (campos nuevos)**
+
+| Campo | Tipo | Notas |
+|-------|------|-------|
+| heroKicker | string | «PROJECT MANAGER · TECH MANAGER · AUTOMATIZACIÓN». |
+| heroCtaUrl | string | Descarga del CV del idioma (`siteConfig.cvRoutes`); si el PDF aún no existe, lleva a Sobre mí. |
+| heroCtaSecondaryLabel / Url | string | «Agenda un diagnóstico» → `bookingUrl` o Contacto. |
+| stats | lista de 4 | `{ valor, etiqueta, icono }`; los valores se toman de `siteConfig.cifras`. |
+| featuredProjects | lista de slug | Máximo 3, deben existir en `casosProyectos`. |
+| services | lista de slug | Orden de la sección Servicios del Inicio (6). |
+| automatizaciones | lista de 4 | `{ slug, icono, titulo, descripcion, casoSlug \| null }`. La 4.ª puede estar «por definir». |
+| ctaTitle / ctaText | string | Sección «¿Hablamos?». |
+
+**casosProyectos (campos nuevos)** — la entidad conserva los de §3.2.6 y añade:
+
+| Campo | Tipo | Obligatorio | Notas |
+|-------|------|-------------|-------|
+| categoria | "erp-crm" \| "automatizacion" \| "ecommerce" \| "apps-web" | Sí | Alimenta los filtros. |
+| destacado | boolean | No | Aparece en Inicio. |
+| ancho | boolean | No | La primera tarjeta de la lista, en tamaño ancho. |
+| modulos | lista de {titulo, descripcion} | No | Detalle del proyecto. |
+| integraciones | string | No | Detalle. |
+| rol | string | No | Detalle. |
+| resultados | lista de strings | No | Solo hechos validados (V13). |
+| metrica | string \| null | No | Si es null **no se renderiza** el recuadro «Dato por completar». |
+| imagen / imagenAlt | ruta / string | No | Imagen de ejemplo hasta tener la real. Sin logos de clientes. |
+| client | string | Sí | **Siempre** una descripción por sector o «Confidencial» (§2). |
+
+**Entidades ampliadas**
+
+- `sobreMi`: `principios` (lista, 3), `sectores` (lista, 10: Retail, Distribución, Logística, Servicios empresariales, Seguridad privada, Energía, Consumo masivo, Salud y farmacia, E-commerce, Alimentos), `credencial`.
+- `servicios`: `nivel` ("principal" \| "complementario"), `bullets` (lista). Entidades nuevas: `ofertaDestacada` (título, descripción, bullets, nota de alcance, CTA), `pasos` (4) y `herramientas` (lista de chips).
+- `contacto`: `faqs` (lista de {pregunta, respuesta}, 5) y `canales` (correo, LinkedIn, agenda, WhatsApp solo si `whatsapp` no es null).
+- `navigation`: la etiqueta de la sección 2 es «Proyectos». Se añade `menuMovil` (etiquetas accesibles: abrir, cerrar, principal, saltar al contenido).
 
 ---
 
@@ -346,6 +395,10 @@ src/
 - Imágenes: formatos optimizados (WebP/JPG), nombres descriptivos, atributo alt obligatorio en cada uso.
 - CV: PDFs nombrados CV_es.pdf y CV_en.pdf, con versión y fecha de actualización registradas en siteConfig.cvRoutes.
 
+### 6.3 Binarios: corrección v1.2 [v+]
+
+Astro solo publica archivos estáticos desde `public/`. Rutas efectivas: CV en `public/cv/CV_es.pdf` y `public/cv/CV_en.pdf` (URL `/cv/CV_es.pdf`), imágenes en `public/images/` (URL `/images/…`). Las rutas `assets/…` del §6.1 quedan sustituidas por estas. Los PDF **se versionan en Git** (la regla de `.gitignore` que los excluye debe retirarse cuando existan los PDF aprobados), porque con CI/CD lo ignorado no se despliega.
+
 ---
 
 ## 7. Validaciones (completitud y consistencia)
@@ -369,6 +422,11 @@ Se proponen validaciones editoriales y, cuando sea posible, en tiempo de build (
 | V13 | results en casosProyectos no contiene métricas inventadas; si no hay dato aprobado, usar placeholder de revisión. | casosProyectos. |
 | V14 | Entrada de BlackSip en experiencia con startDate 2021 y endDate "presente" (o "present" en EN); responsabilidades, logros y tecnologías pendientes de validación del propietario, sin inventar. | experiencia. |
 | V15 | El CV se maneja como recurso binario, no como sección de navegación adicional. | navigation, siteConfig.cvRoutes. |
+| V16 [v+] | Ningún texto, imagen, `alt`, URL ni nombre de archivo públicos contiene nombres de empresas cliente. | Todas las entidades y `public/`. |
+| V17 [v+] | Toda cifra publicada coincide con `siteConfig.cifras` en todas las páginas e idiomas (RF-19). | home, sobreMi, casosProyectos, servicios. |
+| V18 [v+] | El contenido no contiene «Latinoamérica» / «Latin America» salvo aprobación expresa. | Todas las entidades. |
+| V19 [v+] | `metrica` null no genera recuadro visible en el detalle. | casosProyectos. |
+| V20 [v+] | `whatsapp` null no genera ningún teléfono ni enlace de WhatsApp en el sitio. | siteConfig, contacto, footerLegal. |
 
 ---
 
@@ -391,8 +449,8 @@ Importante: todos los ejemplos son ilustrativos y usan placeholders explícitos.
   "autoworkiaUrl": "https://[sitio-autoworkia-por-validar].com",
   "privacyPolicyUrl": null,
   "cvRoutes": {
-    "es": { "path": "/assets/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
-    "en": { "path": "/assets/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
+    "es": { "path": "/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
+    "en": { "path": "/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
   },
   "ogImage": "/assets/images/profile/foto-perfil.webp"
 }
@@ -413,8 +471,8 @@ Importante: todos los ejemplos son ilustrativos y usan placeholders explícitos.
   "autoworkiaUrl": "https://[sitio-autoworkia-por-validar].com",
   "privacyPolicyUrl": null,
   "cvRoutes": {
-    "es": { "path": "/assets/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
-    "en": { "path": "/assets/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
+    "es": { "path": "/cv/CV_es.pdf", "version": "1.0", "updatedAt": "2026-12-14" },
+    "en": { "path": "/cv/CV_en.pdf", "version": "1.0", "updatedAt": "2026-12-14" }
   },
   "ogImage": "/assets/images/profile/foto-perfil.webp"
 }
@@ -434,7 +492,7 @@ Importante: todos los ejemplos son ilustrativos y usan placeholders explícitos.
   "languagesSpoken": [],
   "availability": "[Disponibilidad — por validar]",
   "location": "[Ubicación — por validar, opcional]",
-  "cvLink": "/assets/cv/CV_es.pdf"
+  "cvLink": "/cv/CV_es.pdf"
 }
 ```
 
@@ -536,7 +594,7 @@ Notas:
   "lang": "es",
   "items": [
     { "label": "Inicio", "url": "/es/", "order": 1 },
-    { "label": "Casos y proyectos", "url": "/es/casos-proyectos", "order": 2 },
+    { "label": "Proyectos", "url": "/es/casos-proyectos", "order": 2 },
     { "label": "Servicios", "url": "/es/servicios", "order": 3 },
     { "label": "Sobre mí", "url": "/es/sobre-mi", "order": 4 },
     { "label": "Contacto", "url": "/es/contacto", "order": 5 },
@@ -564,7 +622,7 @@ Nota: no hay ítem para CV; es un recurso descargable desde "Sobre mí".
 
 1. Única fuente de verdad por idioma: editar solo los archivos JSON de src/content/<idioma>/; evitar duplicar contenido en componentes.
 2. Glosario ES/EN: mantener una lista de términos clave traducidos (servicios, cargos, tecnologías) para garantizar consistencia entre idiomas.
-3. Checklist de publicación: antes de subir, verificar V1–V15, hreflang, lang, sitemap y que exista paridad ES/EN.
+3. Checklist de publicación: antes de subir, verificar V1–V20, hreflang, lang, sitemap y que exista paridad ES/EN.
 4. Versionado del CV: actualizar PDFs y metadatos de siteConfig.cvRoutes (versión y updatedAt) cada vez que se revise el currículum.
 5. Imágenes: optimizar antes de subir (WebP, compresión, dimensiones razonables) para Core Web Vitals.
 6. Ampliación futura: el modelo soporta agregar entidades (ej. testimonials, publications) sin cambiar el stack, siempre que respeten el patrón lang + slug y las relaciones declaradas.
@@ -641,7 +699,7 @@ Precisión 3 (ARQUITECTURA): analítica excluida del MVP.
 1. Guardar este documento en el repositorio (por ejemplo, docs/MODELO_CONTENIDO.md).
 2. Poblar los archivos JSON con los datos reales revisados por el propietario.
 3. Implementar las plantillas Astro y el CSS que consuman este modelo.
-4. Ejecutar las validaciones V1–V15 antes de solicitar aceptación.
+4. Ejecutar las validaciones V1–V20 antes de solicitar aceptación.
 
 ---
 

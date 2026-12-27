@@ -1,0 +1,83 @@
+{
+ "slug": "plataforma-operativa-litografia",
+ "kicker": "Project · Lithographic industry",
+ "title": [
+  "Operations platform for a company in the",
+  "lithographic industry",
+  "."
+ ],
+ "lead": "Inventory, service orders, delivery notes and customer receivables on a single custom platform.",
+ "stats": [
+  [
+   "Lithographic industry",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "4 areas",
+   "Inventory, orders, delivery notes, receivables"
+  ],
+  [
+   "PHP · MySQL",
+   "Technology"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "Separate operational and administrative processes",
+   "p": "The company needed to centralize and control its operational, commercial and administrative processes: from the service request to delivery and collection."
+  },
+  {
+   "k": "The solution",
+   "h": "A custom platform",
+   "p": "I led the development and implementation of a platform with PHP, MySQL and JavaScript:",
+   "list": [
+    "Inventory management: products, stock and movements.",
+    "Service orders: creation, administration and follow-up.",
+    "Delivery notes: documents backing each delivery, with references and quantities.",
+    "Receivables management: accounts receivable and pending obligations.",
+    "Customer management and their relation to services and operations."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I gathered requirements, defined functionality, coordinated development and controlled deliverables, aligning business processes with the solution."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "Inventory, services, deliveries and receivables connected on one platform.",
+    "Follow-up of the full cycle, from order to collection.",
+    "Control of what is delivered and what each customer owes."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Company in the lithographic industry"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "PHP · MySQL · JavaScript · Scrum"
+  ],
+  [
+   "Modules",
+   "Inventory · Orders · Delivery notes · Receivables"
+  ]
+ ],
+ "meta": [
+  "Operations platform for a lithographic company | Raúl Oidor",
+  "Custom platform for inventory, service orders, delivery notes and receivables for the lithographic industry."
+ ]
+}

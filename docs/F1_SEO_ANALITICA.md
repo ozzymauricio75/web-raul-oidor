@@ -2,12 +2,14 @@
 
 Sitio Profesional Raúl Oidor — Etapa 1 (MVP)
 ClickUp: 86bd9azmg
-Versión: 1.0
+Versión: 1.1 (propuesta de actualización sobre 1.0)
 Estado: Propuesta para revisión del propietario
 Referencias: SPEC.md v1.2, ARQUITECTURA.md v1.0, MODELO_CONTENIDO.md v1.1
 Modo: Plan — sin escritura de código, sin instalación de dependencias, sin contratación de servicios, sin modificación de documentos de referencia
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance
 
@@ -47,6 +49,8 @@ El sitio es bilingüe con rutas explicitamente versionadas por idioma:
 - `/en/` — versión en inglés.
 
 Cada página declara su idioma mediante el atributo `lang` en el elemento `<html>`. Las URLs canónicas de cada versión apuntan a sí mismas, y las versiones alternativas se declaran mediante `rel="alternate" hreflang`.
+
+**[v+] Rutas y detalle de proyectos:** se conservan las rutas aprobadas (`/es/casos-proyectos`, `/en/cases-projects`, `/es/sobre-mi`, `/en/about-me`, `/es/servicios`, `/en/services`, `/es/contacto`, `/en/contact`). Cada proyecto tiene su detalle en `/es/casos-proyectos/[slug]` y `/en/cases-projects/[slug]`, con el **mismo slug** en ambos idiomas, `canonical`, `hreflang` y entrada en el sitemap único. La raíz `/` es una página estática mínima que enlaza/lleva a `/es/` (**propuesta**; requiere la aprobación de la regla siguiente).
 
 No se utilizan parámetros de query para cambiar el idioma. No se implementa redirección automática basada en la ubicación del usuario ni en el encabezado `Accept-Language` sin aprobación expresa.
 
@@ -154,6 +158,8 @@ Cada página pública incluirá, como mínimo:
 - URL canónica (`<link rel="canonical">`).
 - Enlaces `rel="alternate" hreflang` para el otro idioma.
 - Open Graph y Twitter Cards (opcional, según se apruebe en diseño).
+- **[v+]** Los títulos y descripciones no usan «Latinoamérica»/«Latin America» ni nombres de clientes (SPEC §2, ADR-13). El `Person.jobTitle` y `knowsAbout` deben reflejar el posicionamiento vigente (Project Manager, Tech Manager y automatización) y estar en el idioma de cada página.
+- **[v+]** `alt` descriptivo en todas las imágenes; la foto de perfil usa el nombre del titular, no el de un cliente.
 
 Los títulos y descripciones se redactarán en el idioma de cada página, sin textos residuales del otro idioma.
 

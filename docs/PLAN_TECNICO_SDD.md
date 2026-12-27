@@ -1,9 +1,11 @@
 # Propuesta: Plan Técnico SDD — Sitio Profesional Raúl Oidor, Etapa 1 (MVP)
 Estado: Propuesta para revisión (pendiente de aprobación explícita)  
-Versión: 1.0 (borrador)  
+Versión: 1.1 (propuesta de actualización sobre 1.0; línea base sin cambios)  
 Línea base de esfuerzo respetada: 147 horas + 15 % de reserva (22,05 h) = 169,05 h total — sin modificación  
 Presupuesto máximo: COP $3.000.000 (objetivo $2.000.000–$3.000.000)  
 Stack aprobado: Astro (SSG), HTML semántico, CSS puro, JSON por idioma, hosting estático gratuito + CI/CD, sin CMS/backend/CRM/auth/panel administrativo, sin analítica
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance del plan
 
@@ -235,6 +237,7 @@ Conforme a ADR §5, F1_SEGURIDAD §15, F1_SEO §14 y F1_ESTRATEGIA_PRUEBAS §9:
 10. Inclusión de analítica en etapas posteriores (requiere aprobación expresa separada).
 11. Inclusión de Open Graph / Twitter Cards (opcional, pendiente de aprobación en diseño).
 12. Aprobación expresa para activar el envío y almacenamiento real del formulario (prueba #11 condicionada).
+13. [v+] Aprobación de CC-01 (alcance adicional), ADR-11, ADR-12 y ADR-13; teléfono/WhatsApp públicos; redirección de `/` a `/es/`.
 
 Cada una deberá documentarse y aprobarse antes de implementarse, sin modificar alcance, presupuesto ni estimaciones aprobadas (SPEC §12, §14).
 
@@ -258,3 +261,24 @@ Se identifican claramente; no se resuelven por suposición:
 Esta es la propuesta completa del Plan Técnico SDD con las dos correcciones aplicadas. Quedo a la espera de tu revisión y aprobación explícita antes de guardarla como archivo en el repositorio. Si deseas ajustar algo antes de aprobar, indícamelo y lo revisamos.
 
 **¿Apruebas esta propuesta final para proceder a guardarla?**
+
+---
+
+## Control de cambios CC-01 — alcance adicional propuesto [v+]
+
+**Estado:** propuesta; no aprobada. **La línea base (147 h + 22,05 h de reserva = 169,05 h; COP 3.000.000) no se modifica.** Las horas de cada punto quedan **«a estimar»** por el responsable técnico y se aprueban (o se rechazan) una a una por el propietario (SPEC §14).
+
+| # | Cambio propuesto | Bloque afectado | Horas |
+|---|------------------|-----------------|-------|
+| 1 | Vista de detalle de proyecto (`/es/casos-proyectos/[slug]`, `/en/cases-projects/[slug]`) | B2, B3 | a estimar |
+| 2 | Sección «Automatizaciones» (4 tarjetas iguales como estructura inicial) | B1, B2 | a estimar |
+| 3 | Menú hamburguesa accesible en todas las vistas (RF-18) | B2, B6 | a estimar |
+| 4 | Dos puntos de corte (900/640 px) y fotografía adaptable (ADR-12) | B2 | a estimar |
+| 5 | Refactor del Home actual a contenido 100 % JSON y layout en flujo (ADR-12) | B1, B2 | a estimar |
+| 6 | Sustitución de imágenes/alt de clientes por contenido sectorial (ADR-13) | B1 | a estimar |
+| 7 | Alojar la fuente Inter localmente | B2 | a estimar |
+| 8 | Pruebas P19–P24 | B6 | a estimar |
+| 9 | Editor de contenido Decap (ADR-11), solo si se aprueba | B5 | a estimar |
+
+Mientras CC-01 no se apruebe, la planificación vigente permanece sin cambios.
+

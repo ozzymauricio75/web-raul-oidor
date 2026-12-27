@@ -1,0 +1,82 @@
+{
+ "slug": "reporteria-pmo-automatica",
+ "kicker": "Proyecto · Automatización PMO",
+ "title": [
+  "Reportería PMO",
+  "automática",
+  " para equipos de proyectos"
+ ],
+ "lead": "Un flujo en n8n que lee los reportes de ClickUp, actualiza el seguimiento y mantiene un tablero siempre al día, sin armar reportes a mano.",
+ "stats": [
+  [
+   "Gestión de proyectos (PMO)",
+   "Sector"
+  ],
+  [
+   "Diseño y construcción",
+   "Mi rol"
+  ],
+  [
+   "n8n + IA",
+   "Automatización"
+  ],
+  [
+   "Entregado",
+   "A un cliente real"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Dejar de armar reportes a mano",
+   "p": "El seguimiento semanal de proyectos consumía horas de la oficina de proyectos: leer reportes, pasarlos a una hoja y volver a armar el tablero para la gerencia."
+  },
+  {
+   "k": "La solución",
+   "h": "Un flujo que conecta las herramientas que ya se usaban",
+   "p": "Diseñé una automatización en n8n que conecta ClickUp, Google Sheets y Looker Studio:",
+   "list": [
+    "Lectura de los reportes semanales de ClickUp.",
+    "Actualización automática del seguimiento en Google Sheets, con apoyo de IA (Gemini) para resumir.",
+    "Tablero en Looker Studio alimentado por la misma hoja.",
+    "Avisos y decisiones por Telegram."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Del diagnóstico a la puesta en marcha",
+   "p": "Levanté el proceso actual, definí qué datos debía contener el seguimiento, construí y probé el flujo y lo entregué funcionando, con documentación para quien lo opera."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "El seguimiento se actualiza cada semana sin armar el reporte manualmente.",
+    "Un tablero único y siempre actualizado para quien toma decisiones.",
+    "Menos trabajo repetitivo para el equipo de proyectos."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Equipo de proyectos (cliente real)"
+  ],
+  [
+   "Rol",
+   "Diseño y construcción de la automatización"
+  ],
+  [
+   "Herramientas",
+   "n8n · ClickUp · Google Sheets · Looker Studio · Gemini · Telegram"
+  ],
+  [
+   "Tipo",
+   "Automatización de procesos"
+  ]
+ ],
+ "meta": [
+  "Reportería PMO automática con n8n | Raúl Oidor",
+  "Automatización con n8n que lee ClickUp, actualiza Google Sheets y alimenta un tablero en Looker Studio."
+ ]
+}

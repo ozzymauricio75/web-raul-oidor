@@ -2,12 +2,14 @@
 
 Sitio Profesional Raúl Oidor — Etapa 1 (MVP)
 ClickUp: 86bd9azmg
-Versión: 1.0
-Estado: Aprobada técnicamente con ajustes puntuales
+Versión: 1.1 (propuesta de actualización sobre 1.0)
+Estado: v1.0 aprobada técnicamente; pruebas P19–P24 pendientes de aprobación
 Referencias: SPEC.md v1.2, ARQUITECTURA.md v1.0, MODELO_CONTENIDO.md v1.1, F1_SEGURIDAD_PRIVACIDAD.md, F1_SEO_ANALITICA.md
 Modo: Plan — sin escritura de código, sin instalación de dependencias, sin contratación de servicios, sin modificación de documentos de referencia
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance
 
@@ -70,6 +72,10 @@ Se incorporan verificaciones de los siguientes aspectos:
 - **Flujo de ramas aprobado:** uso de una rama principal estable (`main` o `master`) y ramas de funcionalidad o corrección fusionadas mediante pull request o revisión equivalente, sin commits directos sin revisión en la rama principal.
 - **Procedimiento documentado de recuperación del sitio:** pasos escritos para restaurar el sitio a partir del repositorio (clonar, instalar dependencias solo si el despliegue lo requiere, construir, desplegar y verificar), incluyendo ubicación del respaldo del sitio estático y tiempos estimados de recuperación.
 
+### 4.5 Responsive y navegación móvil [v+]
+
+Se verifican las vistas a los anchos listados en P20, el menú hamburguesa (P19), la ausencia de solapamientos entre texto e imágenes, objetivos táctiles de al menos 44 px y tamaños de texto de cuerpo de al menos 15 px (copyright puede ser menor).
+
 ### 4.4 Rendimiento y accesibilidad general
 
 Como sitio estático, se verifican:
@@ -109,6 +115,21 @@ Cada requisito obligatorio del MVP tiene al menos una prueba asociada. Las prueb
 | 18 | Rendimiento y Core Web Vitals dentro de rangos razonables | Prueba de carga estática | Pendiente de ejecución | Ninguna |
 
 **Regla de aceptación:** un requisito se considera cumplido solo cuando su prueba asociada ha sido ejecutada y aprobada. Las pruebas marcadas `[CONDICIONADA]` no se ejecutan ni se aprueban hasta que se resuelvan las decisiones pendientes indicadas.
+
+### 5.1 Pruebas propuestas en v1.1 [v+]
+
+Las 18 pruebas de la matriz anterior **no cambian**. Se proponen las siguientes, que cubren decisiones nuevas; no se consideran aprobadas ni se suman a la línea base hasta su aprobación (control de cambios CC-01).
+
+| # | Requisito | Prueba asociada | Condicionada a |
+|---|-----------|-----------------|----------------|
+| P19 | Menú móvil accesible (RF-18) | Con teclado y lector de pantalla en ≤900 px: abrir, foco al botón de cerrar, Esc y clic fuera cierran, el foco vuelve al botón, scroll bloqueado, `aria-expanded` correcto, panel cerrado no focuseable, en ES y EN | Aprobación de RF-18 |
+| P20 | Sin desbordes horizontales | Anchos 360, 390, 430, 600, 768, 820, 900, 901, 1024 y 1280 px en todas las páginas y ambos idiomas | Ninguna |
+| P21 | Cifras y credenciales consistentes (RF-19, V17) | Comparar automáticamente cada cifra publicada con `siteConfig.cifras` en todas las páginas e idiomas | Aprobación de RF-19 |
+| P22 | Confidencialidad de clientes (V16) | Búsqueda en `src/`, `public/` y en el HTML generado (texto, `alt`, nombres de archivo, metadatos) de la lista de nombres de clientes mantenida por el propietario fuera del repositorio | Aprobación de ADR-13 |
+| P23 | Escala tipográfica uniforme | Comparar tamaño calculado de menú, kicker, título, texto y botones entre Inicio y vistas internas a 1024 y 1280 px | Aprobación de ADR-12 |
+| P24 | Contenido solo desde JSON | Revisión de que no existan textos visibles incrustados en `.astro`; paridad ES/EN de claves y slugs | Aprobación de ADR-12 |
+
+Criterio visual adicional: las imágenes de referencia entregadas (`docs/referencias/`) son el contraste de fidelidad; las diferencias se documentan en el informe de B6.
 
 ---
 

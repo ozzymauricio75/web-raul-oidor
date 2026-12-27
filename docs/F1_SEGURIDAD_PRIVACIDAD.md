@@ -2,12 +2,14 @@
 
 Sitio Profesional Raúl Oidor — Etapa 1 (MVP)
 ClickUp: 86bd9azmg
-Versión: 1.1
+Versión: 1.2 (propuesta de actualización sobre 1.1)
 Estado: Propuesta para revisión del propietario
 Referencias: SPEC.md v1.2, ARQUITECTURA.md v1.0, MODELO_CONTENIDO.md v1.1
 Modo: Plan — sin escritura de código, sin instalación de dependencias, sin contratación de servicios, sin modificación de documentos de referencia
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance
 
@@ -63,6 +65,8 @@ No se publicarán ni recopilarán:
 - Datos sensibles (salud, biometría, etc.).
 - Datos de terceros sin su autorización.
 - Datos de navegación con fines de analítica (excluida del MVP).
+- **[v+]** Números de teléfono ni enlace de WhatsApp mientras `siteConfig.whatsapp` sea null (requiere aprobación expresa del propietario).
+- **[v+]** Nombres, logos o datos identificables de empresas cliente (ADR-13).
 
 Cada página declara su idioma mediante el atributo `lang`, y el formulario se presenta en el idioma seleccionado (`/es/` y `/en/`), sin textos residuales del otro idioma.
 
@@ -234,6 +238,15 @@ Dentro del alcance aprobado, se aplicarán las siguientes medidas razonables:
 - **Exposición mínima de datos personales:** solo los datos necesarios, sin datos sensibles ni confidenciales.
 - **No secretos en el frontend:** conforme a la sección 9.
 - **Sin analítica:** excluida del MVP (precisión 3 de ARQUITECTURA.md).
+
+
+### 13.1 Medidas añadidas en v1.2 [v+]
+
+- **Fuentes y recursos de terceros:** alojar Inter en el propio sitio. Cargarla desde Google Fonts envía la IP del visitante a un tercero y añade una dependencia de red; el propio Home actual la declara en su CSP.
+- **CSP incrustada en `<meta>`:** el Home actual incluye una `Content-Security-Policy` en el HTML. Es válida como medida provisional, pero §10 establece que las cabeceras se definen tras elegir hosting; al hacerlo se unificará (una sola política, sin `unsafe-inline` si es posible) y se probará con el formulario activo.
+- **Estado del formulario en producción:** mientras `formEnabled` sea false, el sitio publicado **no muestra mensajes de éxito simulados** a los visitantes (inducirían a creer que el mensaje se envió). Se muestran los canales directos aprobados (correo, LinkedIn, agenda). Los mensajes simulados se usan solo en entorno de pruebas (F1_ESTRATEGIA_PRUEBAS §4.1).
+- **Editor de contenido (ADR-11), si se aprueba:** `/admin/` fuera del sitemap y con `noindex`; acceso solo con cuenta del propietario y verificación en dos pasos; sin secretos en el repositorio.
+- **Imágenes:** quitar metadatos EXIF (ubicación) de la foto de perfil antes de publicar.
 
 ---
 

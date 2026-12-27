@@ -27,7 +27,19 @@ Repositorio en etapa de implementación. El proyecto Astro está **scaffoldado**
 - Rutas aprobadas: `/es/`, `/en/`, `/es/sobre-mi` (`/en/about-me`), `/es/servicios` (`/en/services`), `/es/casos-proyectos` (`/en/cases-projects`), `/es/contacto` (`/en/contact`).
 - No inventar información: cargos, responsabilidades, logros, métricas, dominio, correo, URL de AutoWorkIA y CV reales están marcados como placeholders pendientes de validación del propietario (`[pendiente de validación]`).
 
-## Recursos binarios (no versionados)
+## Reglas de revisión de documentación 2026-12-20 (propuestas; aplican al aprobarse) [v+]
+- Rutas: usar las de ARQUITECTURA/SPEC (`/es/casos-proyectos`, `/es/servicios`, `/es/sobre-mi`, `/es/contacto` y equivalentes en `/en/`). Etiqueta del menú: «Proyectos». Detalle: `/es/casos-proyectos/[slug]` con el mismo slug en EN.
+- Confidencialidad: no nombrar clientes (texto, `alt`, nombres de archivo, imágenes). Describirlos por sector. Retirar `cafam`, `omega` y `herpo`.
+- Contenido: todo texto visible sale de `src/content/<idioma>/*.json`; cifras desde `siteConfig.cifras`. No dejar textos en archivos `.astro`.
+- Formulario: simulado; `formEnabled=false`; sin variable `PUBLIC_FORM_ACTION` ni `mailto:`. Sin teléfono/WhatsApp (`whatsapp: null`) hasta aprobación.
+- Fuentes: Inter local, sin Google Fonts.
+- Si este archivo y `docs/` discrepan, prevalece `docs/` aprobada; no ampliar alcance sin CC-01 aprobado.
+
+## Recursos binarios (versión propuesta: sí versionados en `public/`) [v+]
+- Propuesta: foto de perfil en `public/images/` y CV en `public/cv/CV_es.pdf`, `public/cv/CV_en.pdf`, versionados en Git; de lo contrario no se despliegan. Por tratarse de datos personales, repositorio privado y sin metadatos EXIF.
+- Vigente hasta aprobar lo anterior: ver siguiente sección.
+
+## Recursos binarios (no versionados; vigente hasta aprobar el cambio)
 - `.gitignore` excluye `assets/images/profile/*.{jpg,jpeg,png,webp}` y `assets/cv/*.pdf`. La foto de perfil y los PDF del CV (`CV_es.pdf`, `CV_en.pdf`) **no están en el repositorio**: se obtienen del propietario y se colocan en esas rutas sin commitear placeholders binarios.
 - El CV se registra en `siteConfig.cvRoutes` con `path`, `version` y `updatedAt`; no es sección de navegación.
 

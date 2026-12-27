@@ -1,13 +1,15 @@
-# SISTEMA_DISENO.md v1.1 — Sitio Profesional Raúl Oidor
+# SISTEMA_DISENO.md v1.2 (propuesta) — Sitio Profesional Raúl Oidor
 
 **Estado:** Aprobado  
-**Versión:** 1.1  
+**Versión:** 1.2 (propuesta de actualización sobre 1.1; pendiente de aprobación)  
 **Etapa:** 1 (MVP)  
 **Fecha:** 17 de diciembre de 2026  
 **Aplica a:** Implementación del HOME en Astro (bloque B2 y B3). Refleja el diseño visual entregado por Claude como fuente de verdad (`references/pantallas/home-raul-oidor/`).  
 **Tipo de documento:** Especificación de diseño visual (tokens, decisiones, valores, usos y restricciones). No contiene código, ni instrucciones de instalación, ni dependencias.
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance
 
@@ -27,7 +29,7 @@ La dirección visual aprobada es la entregada por Claude, caracterizada por:
 - Tipografía Inter (Google Fonts) en pesos 400–800.
 - Secciones con alturas definidas por variable `--sh` (section height).
 - Elementos posicionados con coordenadas `--x/--y/--w/--h` escaladas por `--u`.
-- Comportamiento responsive con breakpoint en 700px (apilado estático en móvil).
+- Comportamiento responsive con dos puntos de corte, 900 px y 640 px [v+] (ver §9).
 
 ---
 
@@ -64,7 +66,7 @@ Se aprueban los tonos utilizados en el diseño de Claude:
 
 | Familia | Uso | Pesos aprobados | Origen |
 |---------|-----|-----------------|--------|
-| Inter | Todo el texto (títulos, cuerpo, interfaz, navegación) | 400, 500, 600, 700, 800 | Google Fonts |
+| Inter | Todo el texto (títulos, cuerpo, interfaz, navegación) | 400, 500, 600, 700, 800 | Alojada en el sitio (`public/fonts/`) [v+] |
 
 ### 4.2 Escala tipográfica (referencia del diseño de Claude)
 
@@ -82,7 +84,7 @@ Se aprueban los tonos utilizados en el diseño de Claude:
 
 ### 4.3 Decisiones registradas sobre tipografía
 
-- Inter es la única familia tipográfica; se carga desde Google Fonts (`https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap`).
+- Inter es la única familia tipográfica; se sirve desde el propio sitio (archivos woff2 en `public/fonts/`, `font-display: swap`) [v+], sin llamadas a Google Fonts (F1_SEGURIDAD_PRIVACIDAD §13.1).
 - Los mismos pesos y familias aplican en ES y EN (sin variación tipográfica por idioma).
 - El script `script.js` ajusta dinámicamente el `letter-spacing` de cada línea (`data-w`) para que ocupe el ancho exacto del diseño.
 - `white-space: nowrap` en desktop; texto normal en móvil.
@@ -148,10 +150,24 @@ No hay retícula de columnas fija; el posicionamiento es absoluto por coordenada
 
 ---
 
-## 9. Responsive
+## 9. Responsive [v+ v1.2]
 
 | Breakpoint | Rango | Comportamiento |
 |------------|-------|----------------|
+| Escritorio | Más de 900 px | Escala `--u = min(100vw,1440px)/1024` sobre base 1024 px; navegación completa en línea |
+| Tablet | 641–900 px | Unidades reales (1 `--u` = 1 px); menú hamburguesa; fotografía al 40 % del ancho con título y texto limitados al 58 % para no solaparse; tarjetas en 2 columnas |
+| Móvil | Hasta 640 px | Una columna; estadísticas en cuadrícula 2×2; proyectos destacados en carrusel de desplazamiento; sin fotografía detrás de los títulos en vistas internas |
+
+### 9.1 Decisiones registradas
+
+- Los puntos de corte reemplazan al único de 700 px de v1.1 (ADR-12). La composición de escritorio y sus proporciones aprobadas no cambian.
+- **Menú hamburguesa (RF-18):** botón con `aria-expanded` y `aria-controls`; panel con fondo (scrim); se cierra con Esc, clic fuera o al elegir un enlace; el foco pasa al panel al abrir y vuelve al botón al cerrar; scroll bloqueado mientras está abierto; panel cerrado sin elementos focuseables; objetivos táctiles de al menos 44 px; capa por encima del contenido del hero.
+- **Fotografía del titular:** desvanecida en sus cuatro bordes (máscara), nunca recortada con bordes duros. En el Home, `object-position` ajustado para mantener el rostro visible. En vistas internas se oculta en móvil y se reduce en tablet.
+- **Iconos de automatización:** 28 px en tablet y móvil (nunca a escala de escritorio).
+- **Paridad tipográfica Inicio/vistas internas** (valores sobre lienzo de 1024 px): navegación 12,5; kicker 12,5; h1 43,3; h2 29; subtítulo 15; botones 14; pie 10,5. Las vistas internas no definen una escala propia.
+- Las imágenes `hero.jpg` y `ciudad.jpg` se conservan; el texto en móvil no requiere márgenes negativos porque el layout es en flujo.
+
+------------|-------|----------------|
 | Desktop | Desde 701 px | Posicionamiento absoluto, `--u` activo, texto nowrap |
 | Móvil | Hasta 700 px | `.a` estático, `width: auto`, `height: auto`, texto normal, hero en flex, stats en grid 2 columnas, servicios en grid 2 columnas, tarjetas apiladas |
 
@@ -200,11 +216,11 @@ No hay retícula de columnas fija; el posicionamiento es absoluto por coordenada
 3. Sistema de posicionamiento absoluto con `--u = min(100vw, 1440px)/1024`, ancho base 1024px.
 4. Alturas de sección definidas por `--sh`.
 5. Radios: 7px botones, 5px tarjetas.
-6. Breakpoint responsive en 700px.
+6. Puntos de corte responsive en 900 px y 640 px [v+].
 7. Script de ajuste dinámico de `letter-spacing` por línea de texto.
 8. Accesibilidad WCAG 2.2 AA como referencia.
 9. Un sistema de diseño único para ES y EN.
-10. Imágenes locales en `public/assets/` (hero.jpg, ciudad.jpg, cafam.jpg, omega.jpg, herpo.jpg).
+10. Imágenes locales en `public/` (hero.jpg, ciudad.jpg y foto de perfil). [v+] Las imágenes con nombres de clientes (cafam, omega, herpo) se retiran y se sustituyen por visuales sectoriales o neutros (ADR-13).
 
 ---
 
@@ -220,7 +236,7 @@ No hay retícula de columnas fija; el posicionamiento es absoluto por coordenada
 
 ## 15. Mantenimiento y versión
 
-- **Versión actual:** 1.1 (aprobada, alineada con el diseño de Claude).
+- **Versión aprobada:** 1.1. **Versión propuesta:** 1.2 (puntos de corte 900/640, menú móvil, reglas de foto, fuente local, imágenes sectoriales).
 - Cualquier cambio a tokens, paleta, tipografía, escala, radios o principios requiere revisión y aprobación del propietario y se registra como nueva versión de este documento.
 - Este documento es referencia para la implementación del HOME; no sustituye a `SPEC.md`, `ARQUITECTURA.md`, `MODELO_CONTENIDO.md` ni a `DESCOMPOSICION_IMPLEMENTACION.md`.
 

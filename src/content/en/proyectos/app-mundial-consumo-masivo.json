@@ -1,0 +1,83 @@
+{
+ "slug": "app-mundial-consumo-masivo",
+ "kicker": "Project · Consumer goods",
+ "title": [
+  "World Cup predictions app for a",
+  "consumer goods brand",
+  "."
+ ],
+ "lead": "A digital app where users submit their match predictions and interact with the brand during the football World Cup.",
+ "stats": [
+  [
+   "Consumer goods",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "Football World Cup",
+   "Campaign"
+  ],
+  [
+   "Digital app",
+   "Format"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "A brand campaign with public participation",
+   "p": "The brand wanted a digital space for entertainment and interaction on the occasion of the football World Cup."
+  },
+  {
+   "k": "The solution",
+   "h": "A predictions app",
+   "p": "I led the development of the application:",
+   "list": [
+    "Registration of predictions for the tournament matches.",
+    "Management of user participation.",
+    "Digital experience focused on interaction with the brand.",
+    "Coordination of functional and technical requirements.",
+    "Follow-up of development, testing and go-live."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I managed requirements, planned, aligned the brand's needs with the development team and controlled deliverables and quality."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "An application live during the tournament.",
+    "Users submitted their predictions match by match.",
+    "A channel for the brand to interact with its audience."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Consumer goods brand"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "Web development · Mobile app design · UX · Scrum"
+  ],
+  [
+   "Context",
+   "Football World Cup"
+  ]
+ ],
+ "meta": [
+  "World Cup predictions app for a consumer goods brand | Raúl Oidor",
+  "World Cup predictions application for a consumer goods brand, led by Raúl Oidor."
+ ]
+}

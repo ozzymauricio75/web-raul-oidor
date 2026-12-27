@@ -50,6 +50,9 @@ Cada ADR incluye un bloque **Trazabilidad** que indica de qué documento provien
 | ADR-08 | Seguridad y protección de datos | aceptada*** | ARQUITECTURA.md §4 y precisión 1; F1_SEGURIDAD_PRIVACIDAD.md |
 | ADR-09 | SEO técnico y sitemap único bilingüe | propuesta | F1_SEO_ANALITICA.md |
 | ADR-10 | Analítica excluida del MVP | aceptada | ARQUITECTURA.md precisión 3; F1_SEO_ANALITICA.md §8 |
+| ADR-11 [v+] | Edición de contenido sin código mediante editor basado en Git (Decap CMS) | **propuesta — contradice ADR-05, requiere aprobación** | Solicitud del propietario, 2026-12-20 |
+| ADR-12 [v+] | Un solo sistema de maquetación y contenido 100 % desde JSON para Inicio y vistas internas | propuesta | Revisión del repositorio, 2026-12-20 |
+| ADR-13 [v+] | Confidencialidad de clientes en el sitio público | propuesta | Instrucción del propietario |
 
 \*\* La decisión de usar hosting estático + CI/CD está aprobada; la selección del proveedor concreto (GitHub Pages / Netlify / Vercel) está pendiente.  
 \*\*** Las medidas base de seguridad están aprobadas; el plazo de retención, eliminación, respaldo de mensajes y cabeceras de seguridad quedan pendientes de definición.
@@ -293,6 +296,30 @@ Ninguna alternativa está seleccionada definitivamente; todas quedan pendientes 
 
 ---
 
+### ADR-11 — Edición de contenido sin código mediante editor basado en Git [v+]
+
+- **Estado:** propuesta. **Contradice ADR-05** (sin CMS ni panel administrativo) y SPEC §10.3; no se implementa sin aprobación expresa.
+- **Contexto:** el propietario quiere cambiar textos e imágenes sin depender de un agente de código. El contenido ya vive en JSON dentro del repositorio.
+- **Decisión propuesta:** añadir **Decap CMS** como interfaz de edición del propio repositorio: un archivo `public/admin/index.html` y un `config.yml` que mapea los JSON de `src/content/` y las carpetas de imágenes. **No agrega dependencias npm ni backend propio**; no hay base de datos. Se configura `publish_mode: editorial_workflow` y `branch: develop`, de modo que cada edición genera un Pull Request hacia `develop` y la publicación a `main` sigue requiriendo aprobación del propietario (GIT_WORKFLOW §3).
+- **Alternativas:** (a) editar JSON a mano o desde la web de GitHub (sin cambios al alcance, sin interfaz amigable); (b) Keystatic (también gratuito, mejor integración con Astro, requiere más configuración); (c) CMS de pago (descartado por presupuesto).
+- **Condiciones:** hosting y método de autenticación con GitHub definidos (ADR-06); la ruta `/admin/` no debe indexarse (`robots.txt`); la cuenta del propietario con verificación en dos pasos; revisión de seguridad antes de activar. Los textos y campos deben estar en JSON (ADR-12) para que el editor tenga algo que editar.
+- **Consecuencias:** + autonomía del propietario y trazabilidad por PR; − se amplía la superficie de seguridad y la restricción del MVP debe modificarse formalmente.
+
+### ADR-12 — Un solo sistema de maquetación y contenido desde JSON [v+]
+
+- **Estado:** propuesta.
+- **Contexto:** el Home implementado usa posicionamiento absoluto con coordenadas por elemento y textos escritos dentro de `index.astro`. Eso impide editar contenido sin romper la composición, duplica el contenido entre `/es/` y `/en/`, viola ADR-04 y hace costosa la paridad ES/EN. Las vistas internas se diseñaron con un layout en flujo que reutiliza la misma escala tipográfica (`--u`).
+- **Decisión propuesta:** Inicio y vistas internas comparten layout, componentes y CSS. Escritorio (>900 px): escala `--u` sobre base 1024 px, idéntica a la aprobada. Móvil y tablet (≤900 px): unidades reales, con un segundo punto de corte en 640 px. Todo texto visible sale de JSON (SPEC §7).
+- **Consecuencias:** + una sola base de estilos y contenido editable; + paridad automática; − reescribir el Home (la fidelidad visual aprobada en SISTEMA_DISENO §3–§8 se conserva y se verifica contra `docs/referencias/home-aprobado.png`).
+
+### ADR-13 — Confidencialidad de clientes en el sitio público [v+]
+
+- **Estado:** propuesta.
+- **Decisión:** no se publican nombres ni logos de clientes; se describen por sector. Aplica a texto, imágenes, `alt`, URL, nombres de archivo y metadatos (incluidos `public/assets/`). Los empleadores sí figuran en el CV descargable.
+- **Consecuencias:** el repositorio actual incluye `public/assets/cafam.jpg`, `omega.jpg` y `herpo.jpg` y tarjetas con esos nombres: deben sustituirse (ver CAMBIOS_DOCUMENTACION.md, hallazgo H-02).
+
+---
+
 ## 5. Decisiones pendientes (próximas aprobaciones requeridas)
 
 Las siguientes decisiones quedan pendiente de sus respectivas actividades de evaluación y aprobación por el propietario, y no están autorizadas por este registro:
@@ -306,6 +333,9 @@ Las siguientes decisiones quedan pendiente de sus respectivas actividades de eva
 7. Revisión final por el propietario de F1_SEGURIDAD_PRIVACIDAD.md v1.1 y F1_SEO_ANALITICA.md v1.0 — ADR-08, ADR-09.
 8. Definición del contenido concreto de metaetiquetas (títulos y descripciones) por página e idioma — ADR-09.
 9. Inclusión de analítica en etapas posteriores (requiere aprobación expresa) — ADR-10.
+10. [v+] Aprobación o rechazo de ADR-11 (editor de contenido basado en Git).
+11. [v+] Aprobación de ADR-12 (rehacer el Home con el sistema único de maquetación) y de ADR-13 (confidencialidad de clientes).
+12. [v+] Aprobación de la redirección fija de `/` a `/es/`.
 
 Cada una deberá documentarse y aprobarse antes de implementarse, sin modificar alcance, presupuesto ni estimaciones aprobadas (SPEC.md §12, §14).
 

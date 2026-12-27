@@ -1,0 +1,82 @@
+{
+ "slug": "domicilios-cadena-droguerias",
+ "kicker": "Proyecto · Retail farmacéutico",
+ "title": [
+  "Plataforma de domicilios para una",
+  "cadena de droguerías",
+  "."
+ ],
+ "lead": "Un canal digital para consultar productos de droguería y solicitar pedidos a domicilio, con una experiencia de compra ágil.",
+ "stats": [
+  [
+   "Retail farmacéutico",
+   "Sector"
+  ],
+  [
+   "Director / Tech Manager",
+   "Mi rol"
+  ],
+  [
+   "Angular",
+   "Tecnología"
+  ],
+  [
+   "Pedidos a domicilio",
+   "Canal"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "El reto",
+   "h": "Facilitar el acceso a los productos desde casa",
+   "p": "La cadena buscaba mejorar la experiencia de compra y fortalecer su canal de atención y ventas a domicilio con una solución digital."
+  },
+  {
+   "k": "La solución",
+   "h": "Una plataforma web de domicilios",
+   "p": "Dirigí el desarrollo e implementación de la plataforma:",
+   "list": [
+    "Plataforma web desarrollada en Angular.",
+    "Interfaz para consultar y seleccionar productos.",
+    "Flujo de solicitud de pedidos por parte de los clientes.",
+    "Experiencia de solicitud de domicilios."
+   ]
+  },
+  {
+   "k": "Mi rol",
+   "h": "Dirección y coordinación",
+   "p": "Gestioné requerimientos, planifiqué y di seguimiento al desarrollo, coordiné al equipo técnico y controlé los entregables, alineando la solución con las necesidades del negocio, con Scrum."
+  },
+  {
+   "k": "Resultados",
+   "h": "Qué quedó funcionando",
+   "list": [
+    "Un canal digital para pedir productos a domicilio.",
+    "Los clientes consultan, seleccionan y solicitan sin llamar.",
+    "Mayor soporte tecnológico al canal de ventas a domicilio."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Cliente",
+   "Cadena de droguerías"
+  ],
+  [
+   "Rol",
+   "Director del proyecto / Tech Manager"
+  ],
+  [
+   "Tecnologías",
+   "Angular · Programación web · Scrum"
+  ],
+  [
+   "Canal",
+   "Domicilios"
+  ]
+ ],
+ "meta": [
+  "Plataforma de domicilios para una cadena de droguerías | Raúl Oidor",
+  "Plataforma web en Angular para pedir productos de droguería a domicilio, dirigida por Raúl Oidor."
+ ]
+}

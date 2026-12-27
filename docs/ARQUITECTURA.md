@@ -1,13 +1,15 @@
 # ARQUITECTURA — Sitio Profesional Raúl Oidor (Etapa 1)
 
-**Versión:** 1.0  
-**Estado:** Aprobada  
+**Versión:** 1.1 (propuesta de actualización sobre 1.0)  
+**Estado:** v1.0 aprobada; adiciones de la v1.1 pendientes de aprobación  
 **Proyecto:** Ecosistema digital – Raúl Oidor y AutoWorkIA  
 **Alcance:** Sitio web de marca personal Raúl Oidor — Etapa 1 (MVP)  
 **Tarea ClickUp asociada:** Diseñar arquitectura de aplicación — 86bd9azmg  
 **Referencia:** SPEC.md (versión 1.2), sección 10 (Stack tecnológico y restricciones)  
 
 ---
+
+> **Actualización 2026-12-20 (propuesta v-siguiente):** cambios marcados con «[v+]» o descritos en `CAMBIOS_DOCUMENTACION.md`. Estado de lo nuevo: **propuesto, pendiente de aprobación expresa del propietario**.
 
 ## 1. Propósito y alcance
 
@@ -30,6 +32,18 @@ El sitio es de contenido, estático, rápido, seguro, de bajo costo y fácil de 
 | **Control de versiones** | Repositorio GitHub existente; flujo de ramas aprobado | Cumple el requisito de control de versiones del SPEC §8. |
 | **Analítica** | Excluida del MVP | Solo se incluirá con aprobación expresa posterior (precisión 3). |
 
+
+### 2.1 Adiciones propuestas en v1.1 [v+]
+
+| Área | Propuesta | Justificación | Estado |
+|------|-----------|---------------|--------|
+| **Rutas** | Se mantienen las aprobadas (`/es/casos-proyectos`, `/en/cases-projects`, etc.). Se añade el detalle `/es/casos-proyectos/[slug]` y `/en/cases-projects/[slug]`. La etiqueta visible del menú es «Proyectos». | No romper URLs aprobadas; el cliente pidió la palabra «Proyectos». | Propuesta |
+| **Raíz `/`** | Página estática mínima que lleva a `/es/` (sin detección de idioma). | Evitar un 404 en el dominio raíz; el español es el idioma predeterminado. | Propuesta (requiere aprobación, ver F1_SEO §4) |
+| **Maquetación** | Un único sistema para Inicio y vistas internas: layout en flujo con escala `--u` en escritorio y unidades reales en ≤900 px (ADR-12). | El Home actual usa posicionamiento absoluto con textos incrustados: no permite editar contenido sin romper el diseño. | Propuesta |
+| **Contenido** | Inicio y vistas leen sus textos de `src/content/<idioma>/*.json`; las cifras salen de una sola fuente (`siteConfig.cifras`). | RF-19, ADR-04. | Propuesta |
+| **Binarios** | Los CV y las imágenes viven en `public/` (`/cv/…`, `/images/…`) y se versionan en Git. | Astro solo sirve estáticos desde `public/`; con CI/CD, lo ignorado por Git no se publica. | Propuesta (corrige MODELO §6) |
+| **Tipografía** | Alojar Inter localmente (archivos woff2 en `public/fonts/`) en lugar de cargarla desde Google Fonts. | Sin llamadas a terceros, mejor rendimiento y privacidad; no añade dependencias npm. | Propuesta |
+| **Edición de contenido** | Editor basado en Git (Decap CMS) con flujo de revisión por Pull Request a `develop`. Sin backend propio. | El propietario quiere cambiar textos e imágenes sin depender de un agente de código. | **Propuesta ADR-11; contradice la restricción actual de «sin panel administrativo»: requiere aprobación expresa** |
 ---
 
 ## 3. Estructura de rutas y estrategia i18n

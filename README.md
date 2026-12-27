@@ -48,3 +48,6 @@ Estos elementos quedan identificados con marcadores `[pendiente de validación]`
 ## Documentación aprobada
 
 - `docs/SPEC.md`, `docs/ARQUITECTURA.md`, `docs/MODELO_CONTENIDO.md`, `docs/SISTEMA_DISENO.md`, `docs/DESCOMPOSICION_IMPLEMENTACION.md`.
+
+## Estado (2026-12-20)
+Sitio completo implementado (Inicio, Proyectos, detalle, Servicios, Sobre mí, Contacto en ES/EN). Ver `docs/IMPLEMENTACION.md` y `docs/CAMBIOS_DOCUMENTACION.md`.

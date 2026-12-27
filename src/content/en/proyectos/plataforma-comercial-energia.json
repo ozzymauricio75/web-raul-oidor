@@ -1,0 +1,83 @@
+{
+ "slug": "plataforma-comercial-energia",
+ "kicker": "Project · Energy",
+ "title": [
+  "Commercial platform with WhatsApp bots for an",
+  "energy company",
+  "."
+ ],
+ "lead": "Management of the commercial cycle for selling solar energy solutions, from lead to installation, with automations and conversational bots.",
+ "stats": [
+  [
+   "Energy",
+   "Industry"
+  ],
+  [
+   "Director / Tech Manager",
+   "My role"
+  ],
+  [
+   "WhatsApp + CRM",
+   "Platform"
+  ],
+  [
+   "Lead to installation",
+   "Cycle covered"
+  ]
+ ],
+ "blocks": [
+  {
+   "k": "The challenge",
+   "h": "A long, scattered sales process",
+   "p": "Selling solar energy solutions goes through many stages: lead capture, follow-up, negotiation, contract and installation. Information was spread out and prospect follow-up depended on each advisor."
+  },
+  {
+   "k": "The solution",
+   "h": "A platform that centralizes the whole cycle",
+   "p": "I led the development and implementation of a commercial management and sales automation platform:",
+   "list": [
+    "Capture and registration of leads interested in solar energy.",
+    "Follow-up of prospects and progress of opportunities.",
+    "WhatsApp conversational bots that start conversations and follow up with prospects.",
+    "Control of the contract process, from negotiation to signing.",
+    "Follow-up of the service installation."
+   ]
+  },
+  {
+   "k": "My role",
+   "h": "Direction and coordination",
+   "p": "I gathered and managed requirements, defined the functional scope, coordinated technical teams, followed up automations and integrations and controlled deliverables, aligning the solution with commercial and operational goals."
+  },
+  {
+   "k": "Results",
+   "h": "What ended up working",
+   "list": [
+    "The whole sales cycle on one platform, with end-to-end traceability.",
+    "Faster prospect service and follow-up through WhatsApp bots.",
+    "Visibility of each opportunity's progress through to installation."
+   ]
+  }
+ ],
+ "aside": [
+  [
+   "Client",
+   "Energy company"
+  ],
+  [
+   "Role",
+   "Project Director / Tech Manager"
+  ],
+  [
+   "Technologies",
+   "CRM · WhatsApp chatbot · Artificial intelligence"
+  ],
+  [
+   "Scope",
+   "Lead to installation"
+  ]
+ ],
+ "meta": [
+  "Commercial platform with WhatsApp bots for an energy company | Raúl Oidor",
+  "Commercial management and sales automation platform for solar energy with WhatsApp bots, led by Raúl Oidor."
+ ]
+}
