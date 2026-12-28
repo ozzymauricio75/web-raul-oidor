@@ -1,6 +1,6 @@
 (function(){
   var f=document.querySelector('form.cform'); if(!f) return;
-  var B=document.body, M=window.__FORM_MSG||{};
+  var B=document.body, M={}; try{M=JSON.parse(document.getElementById('form-msg').textContent)||{}}catch(e){}
   var m=document.createElement('p'); m.setAttribute('role','status'); m.setAttribute('aria-live','polite'); m.className='note'; m.style.fontWeight='600'; f.appendChild(m);
   var t0=Date.now(), KEY='cf_sent', MAX=3, WIN=3600000;
   var okc=f.querySelector('#ok'), sb=f.querySelector('button[type=submit]');

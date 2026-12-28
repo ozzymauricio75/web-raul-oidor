@@ -1,0 +1,9 @@
+html,body{height:100%;margin:0}
+body{display:flex;align-items:center;justify-content:center;font-family:Inter,system-ui,sans-serif;background:#f5f7fb;color:#0e1b3d;text-align:center;padding:24px;box-sizing:border-box}
+main{max-width:560px}
+.c{font-size:64px;font-weight:700;margin:0;color:#1d5fc4}
+h1{font-size:24px;margin:8px 0 12px}
+p{line-height:1.5;margin:0 0 12px;color:#44506a}
+.l a{color:#1d5fc4;font-weight:600;text-decoration:none}
+.l a:hover{text-decoration:underline}
+.l span{margin:0 8px}

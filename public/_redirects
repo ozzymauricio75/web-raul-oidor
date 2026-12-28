@@ -1,0 +1,23 @@
+# Redirecciones (Netlify). Orden: la primera regla que coincide gana.
+
+# Raíz: idioma del navegador (inglés -> /en/, resto -> /es/). El "!" fuerza la regla aunque exista index.html.
+/   /en/   302!  Language=en
+/   /es/   302!
+
+# www -> dominio principal (Netlify también lo hace al elegir rmoidor.com como dominio primario)
+https://www.rmoidor.com/*   https://rmoidor.com/:splat   301!
+
+# ---------------------------------------------------------------------------
+# URLs antiguas del WordPress (PLANTILLA: completar con las páginas reales de
+# la web anterior antes de cambiar el DNS; ejemplos comentados).
+# ---------------------------------------------------------------------------
+# /sobre-mi        /es/sobre-mi/            301
+# /contacto        /es/contacto/            301
+# /servicios       /es/servicios/           301
+# /proyectos       /es/casos-proyectos/     301
+# /blog            /es/                     301
+
+# Restos típicos de WordPress: no existen en el sitio nuevo
+/wp-admin/*      /404.html   404
+/wp-login.php    /404.html   404
+/xmlrpc.php      /404.html   404

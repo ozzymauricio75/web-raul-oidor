@@ -32,3 +32,7 @@
 - Imágenes de proyectos: ver `docs/CAMBIOS_DOCUMENTACION.md` §7. Para cambiar una imagen, reemplazar `public/images/proyectos/<slug>.webp` (ancho recomendado 1400 px, proporción ~2:1).
 - Formulario de contacto (`public/scripts/form.js`): botón desactivado hasta completar los campos obligatorios y aceptar la política; mensajes `form.hint_incomplete` en `src/content/{es,en}/contact.json`. Estilos al final de `public/styles/inner.css`.
 - Dominio `https://rmoidor.com`; enlace de Privacidad en el pie del Inicio; cifras +10 años y 3.700 colaboradores; envío real aún apagado (`formEnabled:false`).
+
+## Actualización 2026-12-27 (v8)
+- Requisito: Node >= 22.23.4 (Astro 7). Si `pnpm install` falla por la versión de Node, actualizar Node (por ejemplo con nvm: `nvm install 22.23.5 && nvm use`).
+- Despliegue: ver `docs/DESPLIEGUE_NETLIFY.md`. Al activar el formulario real, añadir el dominio del webhook a `connect-src` en `public/_headers`.
