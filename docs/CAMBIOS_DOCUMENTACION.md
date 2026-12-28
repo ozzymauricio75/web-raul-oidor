@@ -93,3 +93,10 @@ Presupuesto, horas, stack, rutas aprobadas, analítica excluida, git flow, 18 pr
 
 ## 12. Versión 9.1 (2026-12-28)
 - `public/_redirects`: las entradas del blog antiguo de WordPress (`/2024/*`, `/2025/*`, `/2026/*`, `/category/*`, `/tag/*`, `/author/*`, `/feed/*`, `/blog/*`) redirigen 301 al Inicio en español. Se usan años concretos y no un comodín genérico para no chocar con las páginas nuevas.
+
+## 13. Versión 10 (2026-12-28)
+- Política de privacidad (ES y EN) reemplazada por el texto ampliado: plazos legales de respuesta (10 y 15 días hábiles con prórrogas), 12 meses de conservación, proveedores reales (Google Gmail/Sheets, servidor propio de automatización, Netlify, Cal.com), frase sobre datos sensibles y menores, registros técnicos del alojamiento.
+- Contacto únicamente por correo (decisión del titular: sin teléfono ni dirección). **Pendiente para el abogado:** el art. 13 del Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) lista nombre, domicilio, dirección, correo y teléfono del responsable como contenido mínimo de la política; confirmar si basta con lo publicado.
+- Fecha de entrada en vigencia y última actualización: 28 de diciembre de 2026.
+- `version_politica` en el flujo de n8n pasa de `borrador-2026-12` a `2026-12-28`. Si ya importaste el flujo, edita ese valor en el nodo "Validar y normalizar" (o reimporta el JSON).
+- El formulario sigue apagado hasta que el abogado revise esta política.

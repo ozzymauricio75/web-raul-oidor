@@ -44,7 +44,7 @@ return [{ json: {
   tipo: safe(tipo),
   mensaje: safe(mensaje),
   consentimiento: 'Sí',
-  version_politica: 'borrador-2026-12',
+  version_politica: '2026-12-28',
   origen: safe(origen),
   // Datos para el correo de aviso (no son columnas de la hoja)
   _asunto: 'Nuevo contacto web: ' + linea(nombre).slice(0, 60),
