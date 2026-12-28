@@ -41,3 +41,6 @@ Con `ts` y `enviado` en 1 el servidor lo rechaza (fecha fuera de rango): es una 
 - Exige HTTPS en tu n8n (EasyPanel ya lo sirve así). No pegues credenciales ni el ID de la hoja en el repositorio.
 - La hoja contiene datos personales: compártela solo contigo, y define con el abogado cuánto tiempo se conservan y cómo se atienden solicitudes de eliminación. `version_politica` queda en cada fila como evidencia del texto aceptado; actualízalo en el nodo de validación cuando el abogado apruebe la política.
 - El límite de 3 envíos por hora del sitio es solo comodidad; para un límite real usa una regla en n8n o Cloudflare si hace falta.
+
+## Nota (corrección del nodo de Sheets)
+La primera versión del flujo usaba mapeo automático y n8n respondía "At least one value has to be added under 'Values to Send'". Ahora el nodo trae cada columna mapeada de forma explícita (`Map Each Column Manually`). Si ya importaste la versión anterior, borra ese flujo e importa el archivo nuevo, o abre el nodo "Registrar en Google Sheets" y mapea las 10 columnas a mano.

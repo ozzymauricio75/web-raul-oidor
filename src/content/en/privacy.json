@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Privacy policy | Raúl Oidor",
-    "description": "How Raúl Oidor handles personal data received through this website."
+    "description": "Personal data processing policy of Raúl Oidor for the data received through this website."
   },
   "kicker": "Legal",
   "title": [
@@ -9,73 +9,111 @@
     "policy",
     "."
   ],
-  "lead": "Last updated: December 23, 2026. It applies to the personal data I receive through this website, in accordance with Colombian Law 1581 of 2012.",
+  "lead": "Personal data processing policy. Effective date and last update: December 28, 2026. It applies to the personal data I receive through this website, in accordance with Colombian Law 1581 of 2012 and its implementing regulations.",
   "sections": [
     {
       "h": "1. Data controller",
       "p": [
-        "Raúl Mauricio Oidor Lozano, individual, Colombia. Contact email for personal data matters: ozzymauricio75@gmail.com."
+        "Raúl Mauricio Oidor Lozano, an individual domiciled in Valle del Cauca, Colombia, is the controller of the personal data collected through this website, in accordance with Law 1581 of 2012 and its implementing regulations.",
+        "Email for personal data matters: ozzymauricio75@gmail.com."
       ]
     },
     {
       "h": "2. What data I collect",
       "p": [
-        "Only what you type into the contact form: name, email address, company (optional), reason for your inquiry and message.",
-        "If you book a call, the data you enter (name and email) is received and managed by Cal.com, under its own privacy policy.",
-        "This site uses no tracking cookies or analytics tools, and fonts are served from the site itself."
+        "Only the data you voluntarily provide through the contact form:"
+      ],
+      "l": [
+        "name;",
+        "email address;",
+        "company (optional);",
+        "reason for your inquiry;",
+        "message."
+      ],
+      "p2": [
+        "I do not request sensitive data or data about minors. Please do not include them in your message.",
+        "If you book a call through Cal.com, the data you enter, such as your name and email, will be processed to manage the booking. Cal.com may process additional information under its own terms and privacy policy.",
+        "This site does not use tracking cookies or analytics tools, and the typefaces are served from the site itself. The site's hosting provider may record technical data about your visit, such as the IP address, in its operation and security logs."
       ]
     },
     {
-      "h": "3. What I use your data for",
+      "h": "3. How I use your data",
       "p": [
-        "Only to answer your inquiry and handle the business or job-related contact you request. I do not sell your data, share it for advertising, or use it to send you advertising you did not ask for."
+        "I use your data exclusively to:"
+      ],
+      "l": [
+        "reply to the inquiries you send;",
+        "handle business or professional contact requests;",
+        "follow up on job or consulting opportunities you ask about;",
+        "arrange meetings or calls related to your request."
+      ],
+      "p2": [
+        "I do not sell your personal data, I do not use it for unauthorized advertising and I do not share it so that third parties can run their own marketing campaigns."
       ]
     },
     {
       "h": "4. Authorization",
       "p": [
-        "To submit the form you must tick the box accepting this policy. That tick is your prior, express and informed authorization. You can withdraw it at any time by writing to the email above."
+        "By submitting the contact form and voluntarily ticking the checkbox that accepts this policy, you give your prior, express and informed authorization to process your personal data for the purposes described here.",
+        "The authorization is kept as evidence of the consent given, together with the version of the policy that was accepted.",
+        "You may revoke your authorization or request deletion of your data by writing to the email address given in this policy, in accordance with applicable law."
       ]
     },
     {
-      "h": "5. Who it is shared with",
+      "h": "5. Who the data is shared with",
       "p": [
-        "With the services I use to receive and store messages (for example, an automation tool, email and Google spreadsheets). These providers may process data outside Colombia, under the safeguards of their own policies.",
-        "Beyond that, I only disclose data if a competent authority requires it."
-      ]
-    },
-    {
-      "h": "6. How long I keep it",
-      "p": [
-        "Up to 12 months from your message, unless we start a business or employment relationship that requires keeping it longer. After that I delete it."
-      ]
-    },
-    {
-      "h": "7. Your rights",
-      "p": [
-        "As a data subject you may:"
+        "To receive, organize and store messages I may use technology providers involved in receiving, transmitting and storing the information, including:"
       ],
       "l": [
-        "know, update and correct your data;",
-        "request proof of the authorization you gave;",
-        "be informed of how your data has been used;",
-        "withdraw your authorization and request deletion of your data;",
-        "file complaints with the Superintendencia de Industria y Comercio (SIC), Colombia's data protection authority."
+        "Google (Gmail and Google Sheets): to manage communications and store the information received.",
+        "Automation tools, hosted on my own server: to process and manage the messages received.",
+        "Netlify: to host the website.",
+        "Cal.com: to manage meeting and call bookings."
       ],
       "p2": [
-        "To exercise them, write to ozzymauricio75@gmail.com. I will reply within the deadlines set by law."
+        "These providers may act as data processors or, depending on their own activities, as independent controllers.",
+        "Some services may process information outside Colombia. In those cases, the conditions and safeguards required by Colombian law on international transmission or transfer of personal data will apply.",
+        "Outside these cases, data will only be provided to third parties with the data subject's authorization or when a legal or judicial obligation requires it."
       ]
     },
     {
-      "h": "8. Security",
+      "h": "6. How long I keep the data",
       "p": [
-        "I apply reasonable measures to protect the information (encrypted connections, restricted access and limiting what is stored). No system is infallible, so I cannot guarantee absolute security."
+        "I keep your personal data for up to twelve (12) months from the day I receive your message.",
+        "If a business, professional or employment relationship begins during that period, or if there is a legal or contractual duty to keep the data, it may be kept for as long as needed to meet those obligations.",
+        "Once the purpose of the processing has been fulfilled and the applicable periods have elapsed, the data will be deleted or anonymized, as appropriate."
+      ]
+    },
+    {
+      "h": "7. Your rights as a data subject",
+      "p": [
+        "Under Law 1581 of 2012, you have the right to:"
+      ],
+      "l": [
+        "know, update and correct your personal data;",
+        "request proof of the authorization you gave;",
+        "be informed about how your data has been used;",
+        "revoke the authorization and request deletion of your data where legally applicable;",
+        "access your personal data free of charge;",
+        "file complaints with the Superintendence of Industry and Commerce (SIC), once you have gone through the process with the data controller."
+      ],
+      "p2": [
+        "To exercise your rights, write to ozzymauricio75@gmail.com.",
+        "Inquiries are answered within ten (10) business days of receipt. If that is not possible, I will tell you the reasons for the delay and the new response date, which cannot exceed five (5) additional business days.",
+        "Claims are answered within fifteen (15) business days of receipt. If that is not possible, I will tell you the reasons for the delay and the new response date, which cannot exceed eight (8) additional business days."
+      ]
+    },
+    {
+      "h": "8. Information security",
+      "p": [
+        "I adopt reasonable technical, administrative and organizational measures to protect personal data against loss, unauthorized access, alteration or improper disclosure. They include encrypted connections, restricted access to the information and limiting the data stored.",
+        "Although I apply protection measures, no storage or transmission system is completely infallible, so I cannot guarantee absolute security."
       ]
     },
     {
       "h": "9. Changes to this policy",
       "p": [
-        "If I update it, I will publish the new version on this page with its date."
+        "This policy may be updated to reflect changes in how the website works, in the services used or in applicable law. Any change will be published on this same page, with its update date and effective date."
       ]
     }
   ]
