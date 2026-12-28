@@ -97,7 +97,7 @@ footer nav{display:flex;gap:calc(26*var(--u));margin-right:auto}footer nav a{fon
 .fld textarea{min-height:calc(120*var(--u));resize:vertical}.fld input:focus,.fld select:focus,.fld textarea:focus{outline:calc(2*var(--u)) solid var(--blue);outline-offset:calc(1*var(--u));border-color:var(--blue)}
 .note{font-size:calc(12*var(--u));color:#5a6a86;margin-top:calc(12*var(--u))}
 .info{display:grid;gap:calc(12*var(--u))}.ic{display:flex;gap:calc(14*var(--u));align-items:flex-start;background:#fff;border-radius:calc(5*var(--u));box-shadow:0 calc(2*var(--u)) calc(10*var(--u)) rgba(20,40,80,.12);padding:calc(18*var(--u)) calc(20*var(--u))}
-.ic svg{width:calc(24*var(--u));height:calc(24*var(--u));color:var(--kick);flex:none;margin-top:calc(2*var(--u))}.ic h3{font-size:calc(14*var(--u));margin-bottom:calc(3*var(--u))}.ic p{font-size:calc(13*var(--u));color:var(--txt)}.ic a{color:#0a5bd8;font-weight:600}
+.ic svg{width:calc(24*var(--u));height:calc(24*var(--u));color:var(--kick);flex:none;margin-top:calc(2*var(--u))}.ic h3,.ic .ih{font-size:calc(14*var(--u));margin-bottom:calc(3*var(--u));font-weight:700;color:var(--ink);line-height:1.25}.ic p{font-size:calc(13*var(--u));color:var(--txt)}.ic a{color:#0a5bd8;font-weight:600}
 .mt64{margin-top:calc(56*var(--u))}
 .faq{margin-top:calc(26*var(--u));display:grid;gap:calc(10*var(--u));max-width:calc(720*var(--u))}.faq details{background:#fff;border-radius:calc(5*var(--u));box-shadow:0 calc(2*var(--u)) calc(10*var(--u)) rgba(20,40,80,.1);padding:calc(16*var(--u)) calc(20*var(--u))}
 .faq summary{font-weight:600;color:var(--ink);cursor:pointer;font-size:calc(14*var(--u))}.faq p{margin-top:calc(9*var(--u));font-size:calc(13*var(--u));line-height:1.6;color:var(--txt)}
@@ -180,7 +180,7 @@ h3{font-size:17px}.ty{font-size:13.5px}.ds,.bl li{font-size:14px}.chips li{font-
 .banner,.offer{flex-direction:column;align-items:flex-start;gap:20px;padding:24px}
 .row{grid-template-columns:1fr 1fr}
 .fld label{font-size:14px}.fld input,.fld select,.fld textarea{font-size:16px;min-height:48px}.fld textarea{min-height:140px}
-.note{font-size:13px}.ic h3{font-size:16px}.ic p{font-size:14px}
+.note{font-size:13px}.ic h3,.ic .ih{font-size:16px}.ic p{font-size:14px}
 .faq summary{font-size:16px;min-height:44px;display:flex;align-items:center}.faq p{font-size:15px}
 .cta{padding:48px 0}.cta::before{width:100%;opacity:.4}.cta h2{font-size:28px}.cta p{font-size:16px}
 footer .w{flex-wrap:wrap;height:auto;padding:32px 24px;gap:14px 20px}
@@ -207,7 +207,7 @@ header.top::after{display:none}
 .chk{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px}
 .chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--blue)}
 .chk label{font-size:13px;line-height:1.45;color:#34476a}
-.chk a{color:var(--blue);text-decoration:underline}
+.chk a{color:#1d5fc4;text-decoration:underline}
 .cform [role=status]{color:#14233f}
 .legal{max-width:760px}
 .legal h2{font-size:22px;margin:32px 0 8px;color:var(--ink)}

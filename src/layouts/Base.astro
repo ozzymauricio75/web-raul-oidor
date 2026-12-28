@@ -37,15 +37,15 @@ const jsonld = {
 <link rel="alternate" hreflang={other} href={alt}>
 <link rel="alternate" hreflang="x-default" href={lang === 'es' ? canonical : alt}>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/styles/fonts.css">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/styles/fonts.css">
 <link rel="stylesheet" href={variant === 'home' ? '/styles/home.css' : '/styles/inner.css'}>
-<script is:inline>(function(){var f=function(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty("--u",(w<=900?1:Math.min(w,1440)/1024)+"px")};f();addEventListener("resize",f)})()</script>
+<script is:inline src="/scripts/u.js"></script>
 <script type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
 </head>
 <body data-form-enabled={String(site.formEnabled)} data-form-endpoint={site.formEndpoint ?? ""} data-lang={lang}>
 <slot />
 <script is:inline src={variant === 'home' ? '/scripts/home.js' : '/scripts/menu.js'} defer></script>
-{pageId === 'contact' && <script is:inline set:html={'window.__FORM_MSG='+JSON.stringify(msgs)}></script>}
+{pageId === 'contact' && <script type="application/json" id="form-msg" set:html={JSON.stringify(msgs).replace(/</g,'\\u003c')}></script>}
 {pageId === 'contact' && <script is:inline src="/scripts/form.js" defer></script>}
 </body>
 </html>

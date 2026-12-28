@@ -75,3 +75,11 @@ Presupuesto, horas, stack, rutas aprobadas, analítica excluida, git flow, 18 pr
 - Todas las imágenes se normalizaron a proporción 1400:749 (rellenando abajo con el color del borde cuando era necesario) y las tarjetas pequeñas usan esa misma proporción (`aspect-ratio`), de modo que `object-fit: cover` ya no recorta los lados (corrige el corte del logo de Pance en la tarjeta de prendas de vestir).
 - Energía: se reemplazó la miniatura del video por la captura del hero de la página («Energía Solar + Almacenamiento para tu hogar»).
 - Para añadir o cambiar imágenes futuras: usar proporción cercana a 1400:749 (≈1,87:1) y sin bordes redondeados ni sombras.
+
+## 10. Actualización 2026-12-27 (v8) — despliegue, seguridad y rendimiento
+- Despliegue: añadidos `netlify.toml`, `public/_headers`, `public/_redirects`, `404`, `favicon.svg/.ico`, `.nvmrc`. Guía completa en `docs/DESPLIEGUE_NETLIFY.md` (incluye el DNS actual de Dongee, los cambios del día de la publicación y la reversa).
+- Dependencias: Astro 4.16.19 → **7.5.3**. `pnpm audit` pasó de 34 avisos (2 críticos, 8 altos) a **0**, fijando `css-what >=8.1.0` y `domutils >=4.1.0` mediante `pnpm.overrides` (dependencias transitivas de `svgo`). El HTML generado es equivalente al anterior (comparación normalizada de 36 archivos de texto). **Requiere Node >= 22.23.4** (campo `engines` y `.nvmrc`).
+- CSP sin scripts en línea: el cálculo de `--u` pasó a `public/scripts/u.js` y los mensajes del formulario a un bloque JSON (`#form-msg`) leído por `form.js`. Verificado sin violaciones de CSP en 10 páginas × 2 anchos.
+- HSTS sin `includeSubDomains` (mail./ftp. apuntan a Dongee).
+- Lighthouse local (móvil simulado, 2026-12-27): rendimiento 98–100, accesibilidad 100, buenas prácticas 100, SEO 100; LCP 1,5–2,4 s, CLS 0, TBT 0–10 ms. Son mediciones locales sin compresión del servidor: confirmar con PageSpeed Insights ya publicado.
+- Correcciones de accesibilidad: encabezados de Contacto (h3 → h2), contraste del enlace de privacidad (#1d5fc4), icono de LinkedIn dibujado como trazo (sin texto decorativo), `fetchpriority="high"` en la imagen principal del Inicio, favicon.

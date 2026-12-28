@@ -1,0 +1,10 @@
+# Configuración de despliegue en Netlify (sitio estático Astro)
+[build]
+  command = "pnpm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22.23.5"
+
+# Las cabeceras de seguridad y de caché están en public/_headers
+# Las redirecciones están en public/_redirects
