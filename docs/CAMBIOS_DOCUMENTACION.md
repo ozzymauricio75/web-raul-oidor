@@ -83,3 +83,13 @@ Presupuesto, horas, stack, rutas aprobadas, analítica excluida, git flow, 18 pr
 - HSTS sin `includeSubDomains` (mail./ftp. apuntan a Dongee).
 - Lighthouse local (móvil simulado, 2026-12-27): rendimiento 98–100, accesibilidad 100, buenas prácticas 100, SEO 100; LCP 1,5–2,4 s, CLS 0, TBT 0–10 ms. Son mediciones locales sin compresión del servidor: confirmar con PageSpeed Insights ya publicado.
 - Correcciones de accesibilidad: encabezados de Contacto (h3 → h2), contraste del enlace de privacidad (#1d5fc4), icono de LinkedIn dibujado como trazo (sin texto decorativo), `fetchpriority="high"` en la imagen principal del Inicio, favicon.
+
+
+## 11. Versión 9 (2026-12-28)
+- Home (ES/EN): imagen decorativa de la ciudad con `alt=""`, `loading="lazy"` y `decoding="async"`.
+- Formulario: límites de longitud (`maxlength` 100/254/120/3000) en ES y EN para coincidir con el servidor.
+- **Corrección**: `form.js` leía los campos por nombre en español; en `/en/contact/` habría fallado al enviar. Ahora lee por id y se probó el envío en ES y EN contra un servidor simulado (ambos envían el JSON correcto, sin errores).
+- Nuevo `docs/n8n/` con el flujo importable, el código de validación y la guía de activación. El formulario sigue apagado.
+
+## 12. Versión 9.1 (2026-12-28)
+- `public/_redirects`: las entradas del blog antiguo de WordPress (`/2024/*`, `/2025/*`, `/2026/*`, `/category/*`, `/tag/*`, `/author/*`, `/feed/*`, `/blog/*`) redirigen 301 al Inicio en español. Se usan años concretos y no un comodín genérico para no chocar con las páginas nuevas.

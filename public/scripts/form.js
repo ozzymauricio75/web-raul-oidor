@@ -36,7 +36,7 @@
     var ep=B.dataset.formEndpoint;
     if(B.dataset.formEnabled!=='true'||!ep){say('err_disabled');return}
     var btn=sb; btn.disabled=true;
-    var d={nombre:f.nombre.value.trim(),correo:f.correo.value.trim(),empresa:f.empresa.value.trim(),tipo:f.tipo.value,mensaje:f.mensaje.value.trim(),consentimiento:true,idioma:document.documentElement.lang,sitio_web:'',ts:Number(f.ts.value),enviado:Date.now()};
+    var d={nombre:f.querySelector('#n').value.trim(),correo:f.querySelector('#e').value.trim(),empresa:f.querySelector('#c').value.trim(),tipo:f.querySelector('#t').value,mensaje:f.querySelector('#m').value.trim(),consentimiento:true,idioma:document.documentElement.lang,sitio_web:'',ts:Number(f.ts.value),enviado:Date.now()};
     var c=new AbortController(), to=setTimeout(function(){c.abort()},15000);
     fetch(ep,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:c.signal})
       .then(function(r){if(!r.ok)throw 0;mark();f.reset();f.ts.value=String(Date.now());t0=Date.now();sync();say('ok')})

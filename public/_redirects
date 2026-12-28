@@ -17,6 +17,17 @@ https://www.rmoidor.com/*   https://rmoidor.com/:splat   301!
 # /proyectos       /es/casos-proyectos/     301
 # /blog            /es/                     301
 
+# Entradas del blog antiguo (formato /AAAA/MM/DD/titulo/): el sitio nuevo no tiene blog.
+# Van al Inicio en español. Solo años concretos para no chocar con las páginas nuevas.
+/2024/*   /es/   301
+/2025/*   /es/   301
+/2026/*   /es/   301
+/category/*   /es/   301
+/tag/*        /es/   301
+/author/*     /es/   301
+/feed/*       /es/   301
+/blog/*       /es/   301
+
 # Restos típicos de WordPress: no existen en el sitio nuevo
 /wp-admin/*      /404.html   404
 /wp-login.php    /404.html   404
