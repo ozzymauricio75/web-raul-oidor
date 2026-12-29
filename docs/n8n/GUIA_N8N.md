@@ -31,7 +31,7 @@ curl -s -X POST "https://n8n-n8n.sxubas.easypanel.host/webhook/contacto-68631e8c
 ```
 Con `ts` y `enviado` en 1 el servidor lo rechaza (fecha fuera de rango): es una buena prueba de que la validación funciona. Para una prueba válida usa la fecha actual en milisegundos en ambos campos con 5 s de diferencia.
 
-## 4. Encender el formulario en el sitio (solo cuando esté aprobado)
+## 4. Encender el formulario en el sitio (hecho en la v11, 2026-12-28)
 1. `src/data/site.json`: `"formEndpoint": "https://n8n-n8n.sxubas.easypanel.host/webhook/contacto-68631e8c987f83c6ab2c0a81"` y `"formEnabled": true`.
 2. `public/_headers`: en la línea del CSP agrega `https://n8n-n8n.sxubas.easypanel.host` a `connect-src` (sin esto el navegador bloquea el envío).
 3. Commit → push → Netlify despliega. Prueba un envío real en `/es/contacto/` y en `/en/contact/`.

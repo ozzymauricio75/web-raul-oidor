@@ -100,3 +100,11 @@ Presupuesto, horas, stack, rutas aprobadas, analítica excluida, git flow, 18 pr
 - Fecha de entrada en vigencia y última actualización: 28 de diciembre de 2026.
 - `version_politica` en el flujo de n8n pasa de `borrador-2026-12` a `2026-12-28`. Si ya importaste el flujo, edita ese valor en el nodo "Validar y normalizar" (o reimporta el JSON).
 - El formulario sigue apagado hasta que el abogado revise esta política.
+
+## 14. Versión 11 (2026-12-28)
+- Política de privacidad: sección 1 con los datos del responsable en una tarjeta (nombre, domicilio Jamundí - Valle del Cauca, correo y teléfono), con correo y teléfono como enlaces. Con esto la política incluye el contenido mínimo del art. 13 del Decreto 1377 de 2013 (nombre, domicilio, correo y teléfono). Lo que sigue pendiente de confirmar con un abogado es si hace falta además una dirección.
+- Política de privacidad: nuevo diseño (viñetas visibles, separadores entre secciones, mejor espaciado y lectura en celular).
+- CV: los botones abren el PDF en pestaña nueva (`target="_blank"`); solo "Descargar perfil ejecutivo" (Sobre mí) fuerza la descarga.
+- **Formulario habilitado**: `site.json` con `formEnabled: true` y `formEndpoint` apuntando al webhook de n8n; `public/_headers` agrega el dominio de n8n a `connect-src` del CSP. Probado con servidor simulado en ES y EN con el CSP aplicado.
+- Para apagar el envío otra vez: `formEnabled: false` en `src/data/site.json`.
+- Pendiente: quitar la dirección temporal de Netlify de los orígenes permitidos (CORS) del nodo Webhook en n8n cuando ya no se use.
