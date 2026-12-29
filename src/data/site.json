@@ -5,7 +5,7 @@
   "contactEmail": "ozzymauricio75@gmail.com",
   "linkedInUrl": "https://www.linkedin.com/in/rauloidor",
   "whatsapp": null,
-  "formEnabled": false,
+  "formEnabled": true,
   "privacyPolicyUrl": {
     "es": "/es/politica-de-privacidad/",
     "en": "/en/privacy-policy/"
@@ -23,6 +23,6 @@
       "updatedAt": "2026-12-14"
     }
   },
-  "_nota": "baseUrl confirmado: https://rmoidor.com. autoworkiaUrl confirmado. formEndpoint: URL del webhook de n8n; mientras sea null el formulario no envía. formEnabled solo debe pasar a true con endpoint y política revisada.",
-  "formEndpoint": null
+  "_nota": "baseUrl confirmado: https://rmoidor.com. autoworkiaUrl confirmado. formEndpoint: URL del webhook de n8n (producción). formEnabled true desde la v11 (2026-12-28). Para apagar el envío: formEnabled false.",
+  "formEndpoint": "https://n8n-n8n.sxubas.easypanel.host/webhook/contacto-68631e8c987f83c6ab2c0a81"
 }
